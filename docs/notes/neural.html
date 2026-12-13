@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2 · 用同一套关节网络，控制不同的身体 · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../evolution/web/neural.html">打开回放 ↗</a></nav><article><h1>V2 · 用同一套关节网络，控制不同的身体</h1>
-<p>并排观察 · 18 秒回放 · <a href="../evolution/web/neural-data.csv">逐局位移与平均做功</a></p>
-<p>建议先看「从零学习」的第 10、20、30 轮，再看「中途推一下」的 −4 m/s 和 +4 m/s。最后切到「长出新骨杆」，看蓝色的新杆在刚出生时会不会动。页面使用预先计算的轨迹，实时训练从命令行启动。</p>
+<p><a href="../evolution/web/neural-data.csv">逐局位移与平均做功</a></p>
+<p>建议先看「从零学习」的第 10、20、30 轮，再看「中途推一下」的 −4 m/s 和 +4 m/s。最后切到「长出新骨杆」，看蓝色的新杆在刚出生时会不会动。页面使用预先计算的轨迹。</p>
 <h2>两副身体分别从零练习</h2>
 <p>固定 V1 地球种子 11 和 43 各自第 40 代冠军的身体，丢开原有周期控制器。每副身体独立训练一个网络，均使用训练种子 61。两副身体的控制器结构相同，训练后权重各自保留。</p>
 <div class="table"><table>

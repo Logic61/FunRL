@@ -158,6 +158,7 @@
 </tr>
 </tbody></table></div>
 <p>S53 的新腿平均走 13.47 米，右踝领先超过 10 厘米的帧占 80.5%，左踝领先的只占 8.4%。S61 刚好相反，左踝领先的帧占 77.0%。<strong>频繁换位和长期偏向一侧可以同时发生。</strong> 对 S53 只换右腿改善更多，S61 则是左腿。固定同一侧总是有利的说法在这里不成立。三个例子从 72 条无惩罚分支中事后挑出，彼此共享部分训练历史，不能当成普遍出现的比例。S53 这里采用早期分叉出来的权重，与第一期换腿演示里的 S53 有不同训练历史。</p>
+<p>复核数据见<a href="../runs/coordination/timing/late_gait/summary.csv">汇总</a>和<a href="../runs/coordination/timing/late_gait/trials.csv">6,144 条轨迹记录</a>。</p>
 <h2>把两个大脑做得一样，能更容易学会换脚吗？</h2>
 <p>换到新二维身体，所有组都在连续 16 帧不换位后开始扣分，系数为 0.75。训练 180 轮后，在两个独立批次各测 64 局。下表的「行走」只要求生存 9 秒、前进超过 4 米。「交替」还要求全程至少换位 8 次，最后 6 秒至少 4 次。初筛为 201 至 203 三个种子，确认用 301 至 308 八个新种子。两批都从头训练。</p>
 <div class="table"><table>
@@ -397,7 +398,7 @@
 </tr>
 </tbody></table></div>
 <p>提前 480 ms 时成绩普遍下降。四个策略训练时固定提前 240 ms，这组测试同时改变了预警时间和相对步态的时刻。不同身体、训练预算和初始化之间不能直接作因果比较。旧模型的结果说明这套判据确实可以通过。</p>
-<p>复现命令为 <code>python -c &quot;from coordination.private_cue import timing_control; timing_control()&quot;</code>。见<a href="../runs/coordination/private_cue/timing_control.csv">旧模型</a>和<a href="../runs/coordination/bench/pilot/traffic_curve/curve.csv">新模型</a>。</p>
+<p>见<a href="../runs/coordination/private_cue/timing_control.csv">旧模型</a>和<a href="../runs/coordination/bench/pilot/traffic_curve/curve.csv">新模型</a>。</p>
 <h2>只有左手看见灯时</h2>
 <p>四肢从零训练的六种初筛配置和八种搭档通信配置，正常测试都没有通过走满 9 秒且前进超过 4 米的标准。12 个执行器的六种分权与容量配置也都没有通过。不宜用它们的失败解释陌生搭档兼容性。</p>
 <p>另在第 180 代的 S922 时钟控制上叠加学习动作。240 ms 预告、没有显式通信时，384 对同起点轨迹中 367 对左手在指令生效前有动作差异，365 对右脚也有差异。只禁用左手的额外控制，四肢变化数全为零。差异判据是任一归一化电机指令差超过 0.00001，能捕捉非常微弱的反馈。所有提前量下，初筛没有一个起点能同时通过两个方向的速度要求。这里只能说物理影响传到了其他肢体，还不能说它们会据此执行任务。</p>

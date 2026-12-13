@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FunRL · 强化学习与演化实验图鉴</title>
+<meta name="description" content="两个 AI 共用一条裤子，左腿传话让右腿猜硬币，软体机器人试着跨沟。回放 Logic61 的强化学习与演化实验，查看对照和逐局数据。">
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="sample.js"></script>
+<script defer src="evo4_graph/web/creature.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header><a class="logo" href="./"><img src="mark.png" alt="">FunRL</a>
+<span>强化学习与演化实验图鉴</span>
+<nav><a href="#experiments">全部实验</a><a href="#methods">关于数据</a><a href="https://github.com/Logic61/FunRL">GitHub ↗</a></nav></header>
+<main>
+<section class="feature">
+<div class="lead">
+<strong>步态观察室　/　种子 104</strong>
+<h1>赶路，靠的是<br>翻跟头<span>。</span></h1>
+<p>放开头部触地限制后，一只小家伙翻着跟头往前跑。跳过开头一秒，它净转了 4.16 圈，有 76.7% 的时间腾在空中。换成种子 42，没再见到同样的翻滚。</p>
+<a class="action" href="evo4_graph/web/gaits.html">并排看三组步态　↗</a>
+</div>
+<div class="player">
+<div class="top"><b>EvoGraph</b><span>全程位移 53.66 u</span></div>
+<canvas id="creature" width="900" height="414" aria-label="允许头部触地的个体在平地翻滚，虚影标出之前的位置"></canvas>
+<div class="controls"><button id="play" type="button">播放</button>
+<input id="seek" aria-label="回放帧" type="range" min="0" max="320" value="0">
+<output id="clock">0.00 / 6.40 s</output></div>
+</div>
+</section>
+<section id="experiments">
+<div class="row"><h2>实验图鉴</h2>
+<div id="filters" role="group" aria-label="按主题筛选" hidden>
+<button data-filter="all" aria-pressed="true">全部</button><button data-filter="social" aria-pressed="false">多智能体</button><button data-filter="body" aria-pressed="false">身体演化</button><button data-filter="life" aria-pressed="false">学习与生态</button>
+</div></div>
+<div class="catalog">
+<article data-topic="social">
+<a href="web/index.html"><img src="images/legs.jpg" alt="穿花裤衩的红蓝双腿站在跑道上"><h3>两个 AI 共用一条裤子</h3></a>
+<p>小红管左腿，小蓝管右腿。八对搭档里，左右脚各有四次领跑。把两边的网络对调，八对的领先方向全反了。</p>
+<div><a href="web/seeds.html">换腿矩阵</a><a href="web/lab.html">四组对照</a><a href="web/withdrawal.html">撤掉惩罚</a><a href="notes/withdrawal.html">实验记录</a></div>
+</article>
+<article data-topic="body">
+<a href="evo2/web/index.html"><img src="images/wheels.jpg" alt="形态演化赛道"><h3>轮子会被发明多少次？</h3></a>
+<p>允许安装轮轴的 48 场重演里，46 位冠军都带轮轴。偏偏地球组跑得最快的那位，是两个例外之一。</p>
+<div><a href="evo2/web/index.html">进入竞技场</a><a href="notes/wheels.html">成绩与复测</a></div>
+</article>
+<article data-topic="social">
+<a href="runs/coordination/coin/index.html"><img src="images/coin.jpg" alt="猜硬币实验中的身体动作"><h3>左腿知道，右腿猜硬币</h3></a>
+<p>左腿只有 30 毫秒传话。把 L37 和 R61 凑成一对，走路达标的 193 次里，右腿有 187 次把正反面猜颠倒了。</p>
+<div><a href="runs/coordination/coin/index.html">同步慢放</a><a href="notes/coin.html">信号与翻译</a></div>
+</article>
+<article data-topic="body">
+<a href="evo3_soft/web/index.html"><img src="images/soft.jpg" alt="由方格组成的软体机器人" loading="lazy"><h3>越过第三道沟了吗？</h3></a>
+<p>两只软体机器人的重心都过了三道沟。把时间步长缩到四分之一再看，它们一度全身过了第三道，最后又滑了回去。</p>
+<div><a href="evo3_soft/web/index.html">看跨沟、翻墙与热地板</a></div>
+</article>
+<article data-topic="social">
+<a href="runs/coordination/index.html"><img src="images/switch.jpg" alt="中途替换右腿控制器的实验" loading="lazy"><h3>走到第三秒，换一条腿</h3></a>
+<p>新来的右腿刚刚醒来，或者已经旁观了三秒。让它们接管同一副身体，看看谁能接住搭档的下一步。</p>
+<div><a href="runs/coordination/index.html">三路回放</a><a href="notes/crossings.html">换脚与红绿灯</a><a href="notes/society.html">投票、工资与停工</a></div>
+</article>
+<article data-topic="life">
+<a href="evolution/web/island.html"><img src="images/island.jpg" alt="生态缸中的地形、食物和居民" loading="lazy"><h3>在岛上，从一根杆开始</h3></a>
+<p>先存个档，再挖沟、添食物或放进捕食者。居民能捡起散落的杆，接到自己身上。迁岛时，你可以只带走它们的基因。</p>
+<div><a href="evolution/web/island.html">打开生态缸</a><a href="notes/island.html">迁岛对照</a></div>
+</article>
+<article data-topic="body">
+<a href="evo4_graph/web/index.html"><img src="images/graph.jpg" alt="由骨骼和肌肉连接的图结构生物" loading="lazy"><h3>跑得快，还是跳得高？</h3></a>
+<p>同一块平地上，贴地滑行也能跑得很远。切到透视模式，看看哪些节点在支撑身体，哪些关节在发力。</p>
+<div><a href="evo4_graph/web/index.html">形态档案</a><a href="evo4_graph/web/gaits.html">三组步态</a></div>
+</article>
+<article data-topic="life">
+<a href="evolution/web/index.html"><img src="images/earth.jpg" alt="树状骨杆生物的运动回放" loading="lazy"><h3>一根杆，能长出腿吗？</h3></a>
+<p>把代数拖回 0，看身体从一根杆开始分叉。挑出地球上的冠军，送去月球、冰面和超重力世界，再比一次。</p>
+<div><a href="evolution/web/index.html">历代冠军</a><a href="evolution/web/data.csv">下载成绩表</a></div>
+</article>
+<article data-topic="life">
+<a href="evolution/web/neural.html"><img src="images/neural.jpg" alt="使用关节网络的杆状生物" loading="lazy"><h3>长了新腿，还会走路吗？</h3></a>
+<p>让两副身体从零学习控制关节。试试推它一把，或让它多长一根杆，看原来的动作还能保留多少。</p>
+<div><a href="evolution/web/neural.html">从零学习</a><a href="evolution/web/field.html">神经与童年</a><a href="notes/neural.html">实验记录</a></div>
+</article>
+</div>
+</section>
+<section id="methods"><h2>关于数据</h2>
+<div><p>这里收录了强化学习、演化搜索和物理模拟。回放来自已完成的实验，一段轨迹只代表其中一局。比较策略时，请看记录里的训练种子、评测起点和达标条件。</p>
+<p>双腿实验用 WebGL 展示 MuJoCo 轨迹。生态缸在浏览器内用 Planck 实时模拟，存档保存在当前浏览器。各项目的距离单位和测试时长不同，成绩不能直接横比。</p>
+<p>首次打开大型回放会加载约 10–34 MB 的数据。实验记录里可下载相应的 CSV 表格。</p></div></section>
+</main>
+<footer><b>FunRL　·　Logic61</b><a href="#">回到顶部 ↑</a></footer>
+</body></html>
