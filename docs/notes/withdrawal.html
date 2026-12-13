@@ -1,0 +1,241 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撤掉惩罚，还会换脚吗？ · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../web/withdrawal.html">打开回放 ↗</a></nav><article><h1>撤掉惩罚，还会换脚吗？</h1>
+<p><strong>先学会的 7 对，在完全撤掉惩罚、再练 294,912 步之后，7 对仍然会交替。</strong> 在这个范围内，奖励塑形可以帮助找到步态。维持步态至少在后续 48 轮里可以只靠原始奖励。</p>
+<h2>五种续训方式</h2>
+<p>在相同的 8 个训练种子上，第 180 轮原始奖励组 0 对达标，增加不交替惩罚后 7 对达标。剔除上一轮已经展示过的 S23，新增 7 对里仍有 6 对学会。8 个种子的原始任务分数和平均位移都高于各自不加惩罚的对照。平均距离从 3.76 m 增至 13.83 m。</p>
+<p>下表包括没有学会的 S53。每行都是同一批 8 个种子，9 秒每个种子 64 局，30 秒每个种子 16 局。达标同时要求撑满、前进和持续换位。所有分数都按原始任务重算。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>训练顺序</th>
+<th align="right">9 秒达标</th>
+<th align="right">前进</th>
+<th align="right">每局换位</th>
+<th align="right">原始分</th>
+<th align="right">30 秒末段达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>始终不罚</td>
+<td align="right">0/512</td>
+<td align="right">5.84 m</td>
+<td align="right">0.34</td>
+<td align="right">403.6</td>
+<td align="right">0/128</td>
+</tr>
+<tr>
+<td>先不罚，最后 48 轮加罚</td>
+<td align="right">0/512</td>
+<td align="right">6.61 m</td>
+<td align="right">0.90</td>
+<td align="right">391.5</td>
+<td align="right">0/128</td>
+</tr>
+<tr>
+<td>持续惩罚</td>
+<td align="right">425/512</td>
+<td align="right">15.94 m</td>
+<td align="right">17.52</td>
+<td align="right">694.7</td>
+<td align="right">98/128</td>
+</tr>
+<tr>
+<td>逐渐撤除</td>
+<td align="right">427/512</td>
+<td align="right">15.53 m</td>
+<td align="right">16.08</td>
+<td align="right">686.0</td>
+<td align="right">111/128</td>
+</tr>
+<tr>
+<td><strong>直接撤除</strong></td>
+<td align="right"><strong>447/512</strong></td>
+<td align="right"><strong>15.72 m</strong></td>
+<td align="right"><strong>16.97</strong></td>
+<td align="right"><strong>688.0</strong></td>
+<td align="right"><strong>110/128</strong></td>
+</tr>
+</tbody></table></div>
+<p>只看已经学会的 7 对，直接撤除后 9 秒达标 447/448，30 秒末段达标 110/112。两侧执行网络都确实发生了更新。直撤组单腿参数变化量至少为起始范数的 5.87%。相对始终不罚，8 个种子都走得更远，原始回报也全部提高。</p>
+<p><strong>两种撤法的差距集中在个别搭档。</strong> 直撤比缓撤多出的 20 个达标局全来自 S61，其余 7 个种子的达标局数相同。直撤比持续惩罚多出的 22 局有 20 局来自 S17。S17 在 30 秒测试中，持续惩罚只有 2/16 达标，直撤 15/16，缓撤 16/16。持续惩罚的 9 秒平均位移仍比直撤远 0.22 m。这个样本还不足以排出一种普遍最好的撤法。</p>
+<p>另换 64 个初态复测。始终不罚与后加仍是 0/512，持续惩罚与缓撤各 431/512，直撤 447/512。每个处理学会的种子名单与主评测一致。</p>
+<h3>如果完全不检查哪只脚在前</h3>
+<p>额外从头训练 8 对，训练代码只按本局已经过去的时间扣分，换脚没有任何减免。前 16 步免费，接下来 12 步加到每步扣 0.75。原来每步的存活奖为 0.85，所以从第 28 步开始，存活这一项抵扣后只剩 0.10。这个对照检验单独降低长期站立的收益，训练不需要读取两脚的位置。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>第 180 轮</th>
+<th align="right">9 秒达标</th>
+<th align="right">复测达标</th>
+<th align="right">达标种子</th>
+<th align="right">平均位移</th>
+<th align="right">30 秒末段达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原始目标</td>
+<td align="right">0/512</td>
+<td align="right">0/512</td>
+<td align="right">0/8</td>
+<td align="right">3.76 m</td>
+<td align="right">0/128</td>
+</tr>
+<tr>
+<td>只按时间扣分</td>
+<td align="right">211/512</td>
+<td align="right">200/512</td>
+<td align="right">3/8</td>
+<td align="right">9.29 m</td>
+<td align="right">44/128</td>
+</tr>
+<tr>
+<td>按时间扣分，换位重置</td>
+<td align="right">431/512</td>
+<td align="right">438/512</td>
+<td align="right">7/8</td>
+<td align="right">13.83 m</td>
+<td align="right">104/128</td>
+</tr>
+</tbody></table></div>
+<p>只按时间扣分时，S17、S37、S61 三对在主评测、复测和 30 秒末段都过线。<strong>即使规则完全不提换脚，也有策略自己找到了交替步态。</strong> 允许换位免罚之后，6 对达标率更高、1 对相同、1 对更低。两组累计扣款和摔倒的相对代价都可能不同，不能把差额解释为单一的反馈机制。</p>
+<h3>后加惩罚为什么没有追上</h3>
+<p>回看从头受罚的训练快照。每 20 轮取一次，每个种子用同一批 16 个初态。前 60 轮的三个检查点都没有一局达标，第 80 轮 6/128 局，第 100 轮 42/128 局，其中只有 S29 至少一半局达标。第 120 轮才有 7 对越线。之后的三个检查点，这 7 对都保持在阈值以上。</p>
+<p>后加组从已练了 180 轮的网络起步，受罚只有 48 轮，学习率也更低。现有结果无法区分训练时间不足、学习率偏低和旧步态难以改变。不能由此认定存在不可逆的学习窗口。<a href="../runs/withdrawal/learning.csv">训练快照数据</a></p>
+<h2>一条从不超前的左腿</h2>
+<p>S53 是惩罚组唯一没有学会前后换位的种子。在主评测里，它 9 秒前进 9.89 米，平均切换支撑脚 15.97 次，双踝换位却是 0 次。续训时即使继续罚，平均每步仍扣 0.67 分，接近 0.75 的上限。其余 7 对平均每步只扣 0.028–0.155 分。</p>
+<p>把 180 轮惩罚组的左右腿两两组合，第一次换腿评测发现 L53 × R61 达标 64/64。反向组合 L61 × R53 是 0/64。这个例子从矩阵里选出，随后固定 4 种组合，在新初态上复测。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>第 180 轮权重</th>
+<th align="right">9 秒位移</th>
+<th align="right">前后换位</th>
+<th align="right">撑满 9 秒</th>
+<th align="right">9 秒达标</th>
+<th align="right">30 秒末段达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L53 × R53</td>
+<td align="right">9.89 m</td>
+<td align="right">0.00</td>
+<td align="right">64/64</td>
+<td align="right">0/64</td>
+<td align="right">0/16</td>
+</tr>
+<tr>
+<td><strong>L53 × R61</strong></td>
+<td align="right"><strong>10.64 m</strong></td>
+<td align="right"><strong>17.92</strong></td>
+<td align="right"><strong>64/64</strong></td>
+<td align="right"><strong>64/64</strong></td>
+<td align="right"><strong>16/16</strong></td>
+</tr>
+<tr>
+<td>L61 × R53</td>
+<td align="right">4.16 m</td>
+<td align="right">0.02</td>
+<td align="right">0/64</td>
+<td align="right">0/64</td>
+<td align="right">0/16</td>
+</tr>
+<tr>
+<td>L61 × R61</td>
+<td align="right">12.54 m</td>
+<td align="right">16.64</td>
+<td align="right">64/64</td>
+<td align="right">64/64</td>
+<td align="right">16/16</td>
+</tr>
+</tbody></table></div>
+<p>同一份左腿权重，配 R53 时从不越过右脚，配 R61 时能重复换位。它仍很少领先，左右踝领先时间分别为 16.0% 和 71.3%。换位和两边对称是两回事。两套原配各自直撤续训后，L53 × R61 的 9 秒达标降到 39/64，30 秒末段只剩 4/16。原配保持自己的步态，跨配对兼容性仍会漂移。</p>
+<p>在 L53 × R61 的第 3 秒关掉一侧电机。正常组后 6 秒前进 7.39 m。关左腿后只前进 0.76 m，平均再撑 0.58 秒。关右腿后只前进 0.75 m，平均再撑 0.54 秒。两个干预组各 64 局全摔。两侧主动控制对保持这套动作都重要。突然断力还会扰动平衡，这个测试无法判定谁领步或哪一侧掌握节奏。</p>
+<p><a href="../runs/withdrawal/case/results.csv">换腿个案复测</a> · <a href="../runs/withdrawal/case/motors.csv">电机干预</a> · 上轮单种子实验</p>
+<h2>换腿的总体结果</h2>
+<p>每套种群各跑一张 8 × 8 矩阵，每格 64 个相同初态，种子 520104。对角线为原配，其余为有方向的陌生组合。这里用相同的 9 秒达标判据。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>训练方式</th>
+<th align="right">原配达标</th>
+<th align="right">陌生搭档达标</th>
+<th align="right">至少一半局达标的陌生组合</th>
+<th align="right">陌生搭档撑满且超过 4 m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原始 180 轮</td>
+<td align="right">0/512</td>
+<td align="right">1/3,584</td>
+<td align="right">0/56</td>
+<td align="right">418/3,584</td>
+</tr>
+<tr>
+<td>带惩罚 180 轮</td>
+<td align="right">435/512</td>
+<td align="right">425/3,584</td>
+<td align="right">6/56</td>
+<td align="right">492/3,584</td>
+</tr>
+<tr>
+<td>直撤后 228 轮</td>
+<td align="right">448/512</td>
+<td align="right">496/3,584</td>
+<td align="right">7/56</td>
+<td align="right">565/3,584</td>
+</tr>
+</tbody></table></div>
+<p>只取已学会的 7 对，直撤后原配 448/448 达标，换搭档后 457/2,688 达标，约 17%。每条腿参与多种搭配，56 种组合也不能视为 56 个独立训练重复。直撤和惩罚起点相差 48 轮训练，无法把矩阵前后的变化全归给撤除惩罚。</p>
+<h2>这次改了什么</h2>
+<p>小红和小蓝各有自己的 GRU，只看本腿和骨盆，0 bit，固定搭档。骨盆可以前后、上下移动和俯仰。世界的物理约束一直相同。评测时，执行网络从来收不到奖励信号。要检验惩罚能否撤掉，必须让策略在新目标下继续学习。</p>
+<p>训练种子固定为 11、17、23、29、37、43、53、61。每个种子先从完全相同的两套初始网络出发，分别训练 180 轮。原始奖励为前进速度加存活奖，扣除姿态偏离与绝对机械功率的代价。另一组多一项不交替惩罚。连续 16 个控制步不换位仍免费，接下来 12 步线性增加到每步扣 0.75，换位即重新计时。一个控制步为 30 ms。受罚的是两条腿。</p>
+<p>第 180 轮后从每对网络分支。所有分支都重建 Adam、仿真状态和 GRU 初态，学习率固定为 0.0002。同一种子的分支共用训练种子 73000 + s，另用独立随机数流配对高斯探索噪声。摔倒会触发重置，因此分支间后续训练轨迹允许分开。每轮 96 × 64 个控制步，48 轮共 294,912 步，没有根据中途表现选权重。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>前 180 轮</th>
+<th>后 48 轮</th>
+<th>记号</th>
+<th align="right">续训中零惩罚权重的控制步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原始</td>
+<td>始终不罚</td>
+<td>never</td>
+<td align="right">294,912</td>
+</tr>
+<tr>
+<td>原始</td>
+<td>后加惩罚</td>
+<td>late</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>带惩罚</td>
+<td>持续惩罚</td>
+<td>keep</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>带惩罚</td>
+<td>逐渐撤除</td>
+<td>fade</td>
+<td align="right">202,752</td>
+</tr>
+<tr>
+<td>带惩罚</td>
+<td>直接撤除</td>
+<td>cut</td>
+<td align="right">294,912</td>
+</tr>
+</tbody></table></div>
+<p>缓撤的系数从续训第 1 轮的 0.75 线性降到第 16 轮的 0，含第 16 轮在内有 33 轮完全无惩罚。旧权重不含优化器快照。所有分支都重置了 Adam，保留旧优化器状态是否会改变结论仍待检验。</p>
+<h2>如何判定</h2>
+<ul>
+<li><strong>前后换位</strong>用两脚踝在水平方向的距离判断。超过 10 cm 确认领先，之后反向超过 10 cm 才算一次。在中间带保持上次领先方。</li>
+<li><strong>支撑切换</strong>独立计算。连续两帧只有同一只脚接触地面才确认支撑侧，空中与双脚触地期间保留上次确认。这个指标只能看脚底接触，不能推断哪条腿贡献了更多推进力。</li>
+<li><strong>9 秒达标</strong>要求全程没倒、净前进超过 4 m、至少 8 次换位，其中 3 秒后至少 4 次。每个训练种子在 64 局里至少有 32 局达标，计为一对学会。<strong>30 秒末段达标</strong>要求活到 30 秒，最后 9 秒前进超过 4 m 并换位至少 8 次。</li>
+<li>主评测随机种子 520101，共 64 个初态。30 秒另用 520102，共 16 个初态。追加复测用 520103，共 64 个初态。所有策略在同一组初态上确定性闭环运行。计分只用原始任务。另取旧种子 91000 的 16 局看训练过程。所有距离、回报、换位次数均包含摔倒的局。</li>
+<li>每个训练种子等权。保留分析只看惩罚起点学会的 7 对，另列全体 8 对。追加复测检查初态敏感性，独立训练重复仍只有 8 个。二维双足允许两腿互相穿过，运动学达标不能直接说明是人类跑姿。</li>
+</ul>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../web/withdrawal.html">打开回放 ↗</a></nav></html>

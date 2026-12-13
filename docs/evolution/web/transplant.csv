@@ -1,0 +1,5 @@
+residents,ground,seed,prior_seconds,seconds,initial,alive,births,deaths,eaten,links_created,rod_grabs
+founders,initial,61,120,60,11,20,10,1,112,58,46
+founders,worn,61,120,60,11,19,10,2,109,67,55
+survivors,initial,61,120,60,11,17,10,4,113,48,81
+survivors,worn,61,120,60,11,20,12,3,109,60,77

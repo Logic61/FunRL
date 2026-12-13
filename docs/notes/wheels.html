@@ -1,0 +1,609 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVO² 形态演化实验室｜跑得最快的家伙，把回程藏在空中 · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../evo2/web/index.html">打开回放 ↗</a></nav><article><h1>EVO² 形态演化实验室｜跑得最快的家伙，把回程藏在空中</h1>
+<p>地球上跑得最快的生物只有四个部件。它把一颗大球装在铰链上，朝一个方向转时蹬地，反向回摆时悬空。<strong>6 秒 48.76 米，平均 8.13 m/s</strong>。把物理步长缩到四分之一，再把测量时间延长到 12 秒，它交出了 <strong>97.94 米</strong>。</p>
+<p>最会出远门的是冰原的一辆大小轮车。最擅长爬楼的是一根两头抡桨的长杆。至于演化会不会反复发明轮子？实验 E 重演了 64 场，其中 48 场允许装轮轴，<strong>46 场的冠军带轮轴</strong>。那两场例外里，有一场恰好诞生了实验 E 地球允许轮轴组最快的选手。</p>
+<h3>怎么读成绩</h3>
+<ul>
+<li>A–E 共 <strong>138 场</strong>，各取一名终代适应度冠军。每次模拟先预热 1 秒，再测 6 秒水平质心位移。表中米数均为净位移，上楼的垂直增高另列。除复测栏外，均用原实验步长 5 ms。</li>
+<li>适应度 = 位移 − 0.45 × 前后两个 3 秒位移之差的绝对值 − 0.002 × 绝对驱动做功（J）− 轮轴税。只有 A 的征税组每根轮轴扣 4 分。同组按分数选冠军，跨组另看位移和做功。</li>
+<li><code>wheel</code> 指能连续旋转的驱动关节，杆、球、方块都能装上去。形态标签按规则分类，优先识别攀登、翻滚和跳跃，再看轮轴。因此一只「跳跃型」也可能有两根轮轴。</li>
+</ul>
+<h2>A　轮子为什么没有统治动物界？</h2>
+<p>每个条件在两种地形上各跑种子 1000–1003，每场 96 个体 × 300 代。表内依次是四名冠军的均值和其中最高分个体的纪录。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>地形</th>
+<th>条件</th>
+<th align="right">带轴</th>
+<th align="right">平均位移 m</th>
+<th align="right">平均分</th>
+<th align="right">平均做功 J</th>
+<th align="right">最高分个体 · 种子 / 位移 m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地球</td>
+<td><code>wheel_free</code></td>
+<td align="right">4/4</td>
+<td align="right">17.63</td>
+<td align="right">17.41</td>
+<td align="right">83.50</td>
+<td align="right">1003 / 18.66</td>
+</tr>
+<tr>
+<td>地球</td>
+<td><code>rods_only_wheel</code></td>
+<td align="right">4/4</td>
+<td align="right">17.10</td>
+<td align="right">16.76</td>
+<td align="right">133.12</td>
+<td align="right">1000 / 19.55</td>
+</tr>
+<tr>
+<td>地球</td>
+<td><code>hinge_270</code></td>
+<td align="right">0/4</td>
+<td align="right"><strong>33.28</strong></td>
+<td align="right"><strong>29.16</strong></td>
+<td align="right">1,438.65</td>
+<td align="right">1002 / <strong>48.76</strong></td>
+</tr>
+<tr>
+<td>地球</td>
+<td><code>wheel_taxed</code></td>
+<td align="right">4/4</td>
+<td align="right">19.24</td>
+<td align="right">14.74</td>
+<td align="right">213.43</td>
+<td align="right">1000 / 25.02</td>
+</tr>
+<tr>
+<td>阶梯</td>
+<td><code>wheel_free</code></td>
+<td align="right">4/4</td>
+<td align="right"><strong>11.97</strong></td>
+<td align="right"><strong>11.47</strong></td>
+<td align="right">183.82</td>
+<td align="right">1001 / 13.30</td>
+</tr>
+<tr>
+<td>阶梯</td>
+<td><code>rods_only_wheel</code></td>
+<td align="right">4/4</td>
+<td align="right">10.71</td>
+<td align="right">10.35</td>
+<td align="right">160.47</td>
+<td align="right">1001 / 13.32</td>
+</tr>
+<tr>
+<td>阶梯</td>
+<td><code>hinge_270</code></td>
+<td align="right">0/4</td>
+<td align="right">7.85</td>
+<td align="right">6.89</td>
+<td align="right">358.20</td>
+<td align="right">1003 / 11.75</td>
+</tr>
+<tr>
+<td>阶梯</td>
+<td><code>wheel_taxed</code></td>
+<td align="right">0/4</td>
+<td align="right">4.34</td>
+<td align="right">3.89</td>
+<td align="right">217.19</td>
+<td align="right">1002 / 7.26</td>
+</tr>
+</tbody></table></div>
+<p><strong>把圆轮拿走，它就抡棍子。</strong> 仅杆组只给胶囊形杆件。地球四冠长成了三只跳跃型和一只翻滚型。#296.25 用 63 cm 主杆、41 cm 固定支杆和一根 19 cm 高摩擦短桨，短桨以 −18 rad/s 为目标转速，整机有 76% 的时间腾空，躯干净转仅 −0.025 圈。另一只 #160.28 索性连身子也翻了 15.50 圈。阶梯组 #45.72 还在旋转长杆末端接了 8 cm 弹簧短节，原步长能跑 13.32 米，细步长只剩 2.34 米。</p>
+<p><strong>禁用轮轴，铰链却学会了单向蹬地。</strong> <code>hinge_270</code> 同时放开铰链摆幅上限，从默认的单侧 2.35 rad 扩至 270°。#270.81 的主杆一端挂着半径 12.72 cm、摩擦系数 1.78 的大球，另一端是弹簧连接的低摩擦长板和一颗小球。大球每秒往复约 1.99 次。逐步追踪大球对地转向，原步长的 <strong>102/102</strong> 个触地步、细步长的 <strong>467/467</strong> 个触地步全是同一方向。大球每次反向回摆时都已离地。</p>
+<p>冻结大球铰链，位移从 48.76 米降至约 0 米。冻结小球铰链，仍有 47.79 米。它全程腾空 80.08%，躯干净转仅 −0.031 圈，前后半程分别跑出 23.58 和 25.18 米。代价是 <strong>3,023.92 J</strong>，光做功就扣掉 6.05 分。</p>
+<p><strong>收税改变了阶梯上的赢家。</strong> 地球四冠仍各留一根轴，阶梯四冠全部弃轴，平均位移也从 11.97 米降到 4.34 米。每组只有四个种子，且禁轴和扩大摆幅同时发生。这些结果能说明这套地形与计分规则偏爱什么，无法单独解释现实动物为何少见轮子。</p>
+<h2>B　星际运动会</h2>
+<p>每颗星球 4 个种子，每场 96 个体 × 350 代。月球重力为地球的 1/6，重力星为 3.5 倍，冰原摩擦倍率为 0.06。阶梯从 1.5 米处开始，每级进深 55 cm、高 11 cm。震荡星铺有高低不平的地块，每秒左右交替推一次，持续 60 ms。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>出身 · 种子</th>
+<th align="right">地球</th>
+<th align="right">月球</th>
+<th align="right">重力星</th>
+<th align="right">冰原</th>
+<th align="right">阶梯星</th>
+<th align="right">震荡星</th>
+<th align="right">客场均分</th>
+<th align="right">细步长客场均分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地球 2000</td>
+<td align="right"><strong>23.17</strong></td>
+<td align="right">1.52</td>
+<td align="right">14.52</td>
+<td align="right">7.28</td>
+<td align="right">−1.36</td>
+<td align="right">5.74</td>
+<td align="right">5.54</td>
+<td align="right">5.36</td>
+</tr>
+<tr>
+<td>月球 2003</td>
+<td align="right">−0.07</td>
+<td align="right"><strong>19.50</strong></td>
+<td align="right">−0.05</td>
+<td align="right">5.58</td>
+<td align="right">−0.07</td>
+<td align="right">−0.20</td>
+<td align="right">1.04</td>
+<td align="right">0.90</td>
+</tr>
+<tr>
+<td>重力星 2000</td>
+<td align="right">15.05</td>
+<td align="right">3.57</td>
+<td align="right"><strong>17.35</strong></td>
+<td align="right">10.58</td>
+<td align="right">0.31</td>
+<td align="right">6.84</td>
+<td align="right">7.27</td>
+<td align="right">7.46</td>
+</tr>
+<tr>
+<td>冰原 2002</td>
+<td align="right">16.75</td>
+<td align="right">15.42</td>
+<td align="right">16.88</td>
+<td align="right"><strong>15.21</strong></td>
+<td align="right">0.12</td>
+<td align="right">12.55</td>
+<td align="right"><strong>12.34</strong></td>
+<td align="right"><strong>12.41</strong></td>
+</tr>
+<tr>
+<td>阶梯星 2001</td>
+<td align="right">12.86</td>
+<td align="right">4.51</td>
+<td align="right">≈0</td>
+<td align="right">−1.51</td>
+<td align="right"><strong>11.90</strong></td>
+<td align="right">6.99</td>
+<td align="right">4.57</td>
+<td align="right">2.68</td>
+</tr>
+<tr>
+<td>震荡星 2002</td>
+<td align="right">×</td>
+<td align="right">9.40</td>
+<td align="right">0.001</td>
+<td align="right">×</td>
+<td align="right">×</td>
+<td align="right"><strong>16.94</strong></td>
+<td align="right">1.88</td>
+<td align="right">0.97</td>
+</tr>
+</tbody></table></div>
+<p><strong>冰原 #176.94 是这六位里最好的通才。</strong> 一根杆、一大一小两个球轮，主场只跑了 15.90 米，到了地球、月球和重力星都超过 16 米。它六场全有效，含主场均分 12.82，客场平均位移 12.64 米。即使剔除无效格再平均，第一名也不变。短板很具体，上楼只前进了 0.31 米。</p>
+<p>月球 #329.84 在家有 91.25% 的时间腾空，跑出 21.35 米，回地球只挪了 6.25 cm。震荡星 #270.67 抡着一块长方板，主场跑了 17.50 米，却包办了原矩阵全部三个无效格。每个出身只派一位冠军，排名描述这六位选手，不能外推到整颗星球的种群。</p>
+<h2>C　100 单位有限资源预算</h2>
+<p>地球、阶梯各 5 场，每场 80 个体 × 250 代。身体每个部件收 2 单位，另按每千克 4 单位计重。肌肉按电机扭矩上限的 0.8 倍、弹簧刚度的 0.2 倍计费。两项合计不得超过 100。建造预算与跑动时的做功分开计算。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th align="right">允许总价</th>
+<th align="right">地球</th>
+<th align="right">阶梯</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">≤10</td>
+<td align="right">8.22 + 1.20 → 10.19</td>
+<td align="right">7.59 + 2.38 → 7.42</td>
+</tr>
+<tr>
+<td align="right">≤20</td>
+<td align="right">17.46 + 1.94 → 16.27</td>
+<td align="right">11.90 + 7.65 → 9.13</td>
+</tr>
+<tr>
+<td align="right">≤30</td>
+<td align="right">17.41 + 9.90 → 19.37</td>
+<td align="right">11.71 + 17.40 → 14.48</td>
+</tr>
+<tr>
+<td align="right">≤100</td>
+<td align="right">17.96 + 14.11 → <strong>21.15</strong></td>
+<td align="right">16.67 + 17.40 → <strong>17.54</strong></td>
+</tr>
+</tbody></table></div>
+<p>给足 100 单位，两个最远点只用了 <strong>32.07</strong> 和 <strong>34.08</strong>，前沿上没有一个点超过 37.28。地球在 20 单位内就能跑出最远纪录的 77%，阶梯只有 52%。阶梯上最长距离属于种子 3001 的 #239.46，按适应度夺冠的却是同场 #226.79（17.28 米）。表格是事后筛选，不能据此断言重新以 35 为上限训练也会得到同样的前沿。</p>
+<h2>D　物种大灭绝</h2>
+<p>每场 80 个体 × 400 代。四个种子从相同的地球历史分叉，G200 把当时的种群和档案一起放到新地形重评。四位旧王都是轮行型，灾前平均 17.25 分。换成阶梯，旧王平均只剩 <strong>0.43 分</strong>，换成震荡星还有 <strong>12.27 分</strong>。八次重评全部有效。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>种子</th>
+<th align="right">阶梯旧王名次</th>
+<th>阶梯创始者</th>
+<th align="right">终代 m</th>
+<th align="right">震荡旧王名次</th>
+<th>震荡创始者</th>
+<th align="right">终代 m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4000</td>
+<td align="right">11</td>
+<td>#184.50（档案）</td>
+<td align="right">12.67</td>
+<td align="right">10</td>
+<td>#199.20（第 13）</td>
+<td align="right">15.13</td>
+</tr>
+<tr>
+<td>4001</td>
+<td align="right">14</td>
+<td>#174.53（档案）</td>
+<td align="right">8.65</td>
+<td align="right">10</td>
+<td>#165.19（第 8）</td>
+<td align="right">15.10</td>
+</tr>
+<tr>
+<td>4002</td>
+<td align="right">91</td>
+<td>#199.68（第 30）</td>
+<td align="right">7.78</td>
+<td align="right">4</td>
+<td>#199.48（第 2）</td>
+<td align="right">15.13</td>
+</tr>
+<tr>
+<td>4003</td>
+<td align="right">70</td>
+<td>#55.36（档案）</td>
+<td align="right">11.29</td>
+<td align="right">10</td>
+<td>#187.57（档案）</td>
+<td align="right">15.12</td>
+</tr>
+</tbody></table></div>
+<p><strong>旧王本人八次都没留到最后，血脉却有两次留下来。</strong> 阶梯四场连后代也从终代种群和档案中消失。接班的四位创始者在地球上都是跳跃型，三位来自档案，一位排第 30。最戏剧性的是 #55.36，早在 G55 就已出生，到 G201 它的后代接管了榜首。最终四冠都是带轴攀登型。</p>
+<p>震荡星四位创始者原来都是轮行型，最终四冠都成了带单轮轴的跳跃型。4001 和 4002 的创始者本身就是旧王后代，另外两场才是谱系更替。阶梯与震荡两条分支的终代平均适应度分别为 9.37 和 14.83。这里的「灭绝」只指实验保存的谱系，复测也显示部分阶梯纪录对接触步长敏感。</p>
+<h2>E　重新演化 64 遍</h2>
+<p>每代 64 个体，地球演化 180 代，阶梯 200 代。下表的「同型率」是从同组终代冠军中不放回抽两只，标签相同的概率。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>环境</th>
+<th align="right">带轴冠军</th>
+<th align="right">平均部件数（范围）</th>
+<th>形态标签</th>
+<th align="right">同型率</th>
+<th align="right">平均对称分</th>
+<th align="right">平均位移 m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地球允许轮轴</td>
+<td align="right">31/32（96.88%）</td>
+<td align="right">2.41（2–5）</td>
+<td>轮行 28，跳跃 4</td>
+<td align="right">77.42%</td>
+<td align="right">0</td>
+<td align="right">17.86</td>
+</tr>
+<tr>
+<td>地球禁轴</td>
+<td align="right">0/16（规则限定）</td>
+<td align="right">3.63（2–7）</td>
+<td>跳跃 16</td>
+<td align="right">100%</td>
+<td align="right">0.03125</td>
+<td align="right">19.43</td>
+</tr>
+<tr>
+<td>阶梯允许轮轴</td>
+<td align="right">15/16（93.75%）</td>
+<td align="right">3.13（2–8）</td>
+<td>攀登 15，轮行 1</td>
+<td align="right">87.50%</td>
+<td align="right">0</td>
+<td align="right">9.59</td>
+</tr>
+</tbody></table></div>
+<p><strong>最常见的身体，只有一根杆和一个球。</strong> 地球允许轮轴的 32 冠里，22 只只有两个部件，16 只恰好是胶囊杆配球轮。唯一没装轮轴的 5004 却跑了组内最远的 27.70 米。64 冠中只有地球禁轴的 5006 得到非零对称分（0.5）。这项指标按根部中点两侧的分支递归配对，不能衡量步态是否对称。</p>
+<p><strong>阶梯冠军 #199.16 像一根划着两支桨的扁担。</strong> 75 cm 的主杆两头，各装一支连续旋转的杆桨，长 33 cm 和 22 cm。它有 79.92% 的时间腾空，6 秒水平前进 <strong>20.32 米</strong>、升高 <strong>3.93 米</strong>，主杆净转不到 0.01 圈。分别锁住两根轴，只剩 0.92 米和 1.51 米。这两支桨缺一不可。</p>
+<p><strong>速度排名会随步长翻转。</strong> 只比地球两组共有的种子 5000–5015，原步长下允许轮轴组和禁轴组平均跑 17.92、19.43 米，各赢 8 场。换成 DT/4，均值变为 16.99、15.31 米，允许轮轴组赢了 13 场。轮轴反复出现的证据很强，哪种身体一定更快则要看测试条件。</p>
+<h2>Stage 3　GNN 神经共同演化</h2>
+<p>达尔文组按先天表现选择，跳过 PPO。拉马克组和鲍德温组都进行 10 次 PPO 更新，每次 8 条并行轨迹，按学后表现选择。拉马克组把学后的权重传给后代，鲍德温组传递学前权重。三组代数和种群规模相同，计算量不同。</p>
+<h3>谁把本领留给了下一代？</h3>
+<p>G0、G4、G8、G12、G15 各列为当代种群的<strong>学后平均适应度</strong>，达尔文组直接取先天分。末代增益只对学前、学后均有效的个体求差再平均。最后一列是历代最佳单体，单位依次为分、米。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>种子 · 模式</th>
+<th align="right">G0</th>
+<th align="right">G4</th>
+<th align="right">G8</th>
+<th align="right">G12</th>
+<th align="right">G15</th>
+<th align="right">G15 先天</th>
+<th align="right">G15 增益</th>
+<th align="right">历代冠军 分 / m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6100 达尔文</td>
+<td align="right">0.20</td>
+<td align="right">1.76</td>
+<td align="right">3.43</td>
+<td align="right">3.94</td>
+<td align="right">6.32</td>
+<td align="right">6.32</td>
+<td align="right">0</td>
+<td align="right">8.19 / 8.54</td>
+</tr>
+<tr>
+<td>6100 拉马克</td>
+<td align="right">4.30</td>
+<td align="right">7.40</td>
+<td align="right">12.68</td>
+<td align="right">8.67</td>
+<td align="right"><strong>10.22</strong></td>
+<td align="right">10.25</td>
+<td align="right">−0.021</td>
+<td align="right"><strong>14.98 / 15.35</strong></td>
+</tr>
+<tr>
+<td>6100 鲍德温</td>
+<td align="right">4.30</td>
+<td align="right">5.49</td>
+<td align="right">7.85</td>
+<td align="right">7.83</td>
+<td align="right">9.67</td>
+<td align="right">3.73</td>
+<td align="right">+5.940</td>
+<td align="right">11.10 / 11.41</td>
+</tr>
+<tr>
+<td>6101 达尔文</td>
+<td align="right">0.28</td>
+<td align="right">2.00</td>
+<td align="right">3.54</td>
+<td align="right">5.64</td>
+<td align="right">5.61</td>
+<td align="right">5.61</td>
+<td align="right">0</td>
+<td align="right">8.81 / 9.01</td>
+</tr>
+<tr>
+<td>6101 拉马克</td>
+<td align="right">3.68</td>
+<td align="right">8.54</td>
+<td align="right">9.28</td>
+<td align="right">11.12</td>
+<td align="right"><strong>9.59</strong></td>
+<td align="right">9.58</td>
+<td align="right">+0.016</td>
+<td align="right"><strong>15.59 / 16.14</strong></td>
+</tr>
+<tr>
+<td>6101 鲍德温</td>
+<td align="right">3.68</td>
+<td align="right">6.76</td>
+<td align="right">7.52</td>
+<td align="right">9.96</td>
+<td align="right">8.97</td>
+<td align="right">1.58</td>
+<td align="right">+7.389</td>
+<td align="right">11.86 / 12.19</td>
+</tr>
+</tbody></table></div>
+<p>两个种子的末代均分都呈现拉马克 &gt; 鲍德温 &gt; 达尔文，跨种子均值依次为 <strong>9.91、9.32、5.97</strong>。差别在出生时就能看出来。拉马克组在 G0 通过学习分别提高了 4.10 和 3.40 分，到了 G15，先天分已经接近学后分。鲍德温组仍主要靠一生中的训练追赶，先天分虽比 G0 高，末代却低于达尔文组。仅凭两个种子和正学习增益，尚不能认定发生了遗传同化。</p>
+<h3>跑到一半，推它一把</h3>
+<p>两只探针都是拉马克组的双球轮冠军，分别为 #15.14 和 #15.15。第 3 秒瞬间改变根部水平速度，比较实时 GNN 反馈与重放无扰动动作带。表中每格是 <strong>闭环 / 开环</strong> 的 6 秒总位移（米）。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>种子</th>
+<th align="right">−4 m/s</th>
+<th align="right">−2 m/s</th>
+<th align="right">无扰动</th>
+<th align="right">+2 m/s</th>
+<th align="right">+4 m/s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6100</td>
+<td align="right">14.482 / 14.482</td>
+<td align="right">15.121 / 15.120</td>
+<td align="right">15.352 / 15.352</td>
+<td align="right">15.576 / 15.576</td>
+<td align="right">16.190 / 16.189</td>
+</tr>
+<tr>
+<td>6101</td>
+<td align="right">15.038 / 15.052</td>
+<td align="right">15.840 / 15.842</td>
+<td align="right">16.141 / 16.141</td>
+<td align="right">16.431 / 16.429</td>
+<td align="right">17.214 / 17.212</td>
+</tr>
+</tbody></table></div>
+<p>两种控制在最后一秒的平均速度与无扰动基线相差都不到 <strong>0.0005 m/s</strong>，但逆推损失的路程没有补回。八个非零扰动对照中，两者位移差最大仅 <strong>1.38 cm</strong>，那一次还是开环领先。这里看到了恢复，尚未测出实时神经反馈的额外优势。</p>
+<h3>突然多长一条腿</h3>
+<p>6100 在主杆上多接一根铰链杆，6101 在部件 2 上多接一块铰链板。每个种子用同一副新身体，比较继承权重和随机初始化，再各做 3 次 PPO 更新。下表均为 6 秒位移（米）。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>种子</th>
+<th align="right">原身体</th>
+<th align="right">继承零样本</th>
+<th align="right">随机起步</th>
+<th align="right">继承再训练</th>
+<th align="right">随机再训练</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6100</td>
+<td align="right">15.352</td>
+<td align="right"><strong>4.095</strong></td>
+<td align="right">0.010</td>
+<td align="right">4.020</td>
+<td align="right">0.117</td>
+</tr>
+<tr>
+<td>6101</td>
+<td align="right">16.141</td>
+<td align="right"><strong>1.360</strong></td>
+<td align="right">0.020</td>
+<td align="right">1.316</td>
+<td align="right">0.585</td>
+</tr>
+</tbody></table></div>
+<p>继承的网络一上来就能动，却只保住原位移的 <strong>26.7% 和 8.4%</strong>。6101 的 1.360 米里，前 3 秒跑了 1.351 米，后 3 秒只挪了约 9 mm。三次更新后，两个继承组都略有退步。这两例支持有限的零样本迁移，离学会协调新肢还有距离。</p>
+<h2>物理复核　纪录能不能多跑六秒？</h2>
+<p>用 MuJoCo 4.1.0 从保存的基因组重新起跑，保持 1 秒预热、驱动频率、地形和接触参数不变。DT 为 5 ms，DT/4 为 1.25 ms。预热从 200 步增至 800 步，震荡星每个脉冲从 12 步增至 48 步，间隔从 200 步增至 800 步。12 秒连续跑完，中间不重置。</p>
+<p><strong>138/138</strong> 个冠军在原步长 6 秒下复现存档位移（误差小于 0.0000001 米）。四项都通过物理检查的有 <strong>127/138</strong>。细步长 6 秒、原步长 12 秒、细步长 12 秒分别有 6、8、7 次无效，个体有重叠。下表均为水平位移（米）。<strong>× 表示最大穿透超过 35 mm</strong>，不给成绩。通过检查仍可能对步长敏感。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>实验 · 主场 · 种子</th>
+<th align="right">DT 6 s</th>
+<th align="right">DT/4 6 s</th>
+<th align="right">DT 12 s</th>
+<th align="right">DT/4 12 s</th>
+<th>怎么看</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 大摆幅地球 1002</td>
+<td align="right"><strong>48.76</strong></td>
+<td align="right"><strong>47.40</strong></td>
+<td align="right"><strong>99.52</strong></td>
+<td align="right"><strong>97.94</strong></td>
+<td>仅降 2.8%，细步长后半程又跑 50.55 米</td>
+</tr>
+<tr>
+<td>A 大摆幅地球 1001</td>
+<td align="right">33.23</td>
+<td align="right">6.60</td>
+<td align="right">43.50</td>
+<td align="right">12.93</td>
+<td>同组反例，速度高度敏感</td>
+</tr>
+<tr>
+<td>A 大摆幅地球 1003</td>
+<td align="right">31.43</td>
+<td align="right">31.12</td>
+<td align="right">62.50</td>
+<td align="right">62.83</td>
+<td>高速可持续</td>
+</tr>
+<tr>
+<td>A 仅杆地球 1000</td>
+<td align="right">19.55</td>
+<td align="right">19.84</td>
+<td align="right">39.05</td>
+<td align="right">40.18</td>
+<td>短桨持续推进</td>
+</tr>
+<tr>
+<td>A 仅杆阶梯 1001</td>
+<td align="right">13.32</td>
+<td align="right">2.34</td>
+<td align="right">×</td>
+<td align="right">2.43</td>
+<td>细步长后半程几乎停住</td>
+</tr>
+<tr>
+<td>B 地球 2000</td>
+<td align="right">25.12</td>
+<td align="right">24.45</td>
+<td align="right">50.66</td>
+<td align="right">49.57</td>
+<td>仅降 2.7%，持续前进</td>
+</tr>
+<tr>
+<td>B 月球 2003</td>
+<td align="right">21.35</td>
+<td align="right">18.66</td>
+<td align="right">44.13</td>
+<td align="right">31.98</td>
+<td>细步长后半程降到 13.33 米</td>
+</tr>
+<tr>
+<td>B 重力星 2000</td>
+<td align="right">17.42</td>
+<td align="right">17.42</td>
+<td align="right">34.50</td>
+<td align="right">34.50</td>
+<td>6 秒差约 3 mm，全程贴地</td>
+</tr>
+<tr>
+<td>B 冰原 2002</td>
+<td align="right">15.90</td>
+<td align="right">15.39</td>
+<td align="right">33.00</td>
+<td align="right">32.48</td>
+<td>两种步长后半程都跑 17.09 米</td>
+</tr>
+<tr>
+<td>B 阶梯星 2001</td>
+<td align="right">12.40</td>
+<td align="right">5.74</td>
+<td align="right">×</td>
+<td align="right">7.35</td>
+<td>6 秒降 53.7%，细步长后半程仅 1.61 米</td>
+</tr>
+<tr>
+<td>B 震荡星 2002</td>
+<td align="right">17.50</td>
+<td align="right">×</td>
+<td align="right">×</td>
+<td align="right">×</td>
+<td>只有原赛程有效，纪录不稳</td>
+</tr>
+<tr>
+<td>C 预算阶梯 3001</td>
+<td align="right">17.28</td>
+<td align="right">14.41</td>
+<td align="right">34.14</td>
+<td align="right">30.57</td>
+<td>速度受影响，仍能持续上楼</td>
+</tr>
+<tr>
+<td>D 震荡星 4002</td>
+<td align="right">15.13</td>
+<td align="right">15.09</td>
+<td align="right">29.65</td>
+<td align="right">29.79</td>
+<td>比 B 的同场冠军慢，复测更稳</td>
+</tr>
+<tr>
+<td>E 地球允许轮轴 5004</td>
+<td align="right">27.70</td>
+<td align="right">27.10</td>
+<td align="right">56.59</td>
+<td align="right">54.43</td>
+<td>无轴夺冠，细步长仍快</td>
+</tr>
+<tr>
+<td>E 地球禁轴 5007</td>
+<td align="right">29.09</td>
+<td align="right">29.08</td>
+<td align="right">62.29</td>
+<td align="right">62.74</td>
+<td>后半程跑得更远</td>
+</tr>
+<tr>
+<td>E 阶梯允许轮轴 5005</td>
+<td align="right"><strong>20.32</strong></td>
+<td align="right"><strong>16.97</strong></td>
+<td align="right"><strong>38.65</strong></td>
+<td align="right"><strong>36.51</strong></td>
+<td>6 秒降 16.5%，12 秒仍升高 7.63 米</td>
+</tr>
+</tbody></table></div>
+<p>再给两位纪录保持者加测 DT/2 和 DT/8。地球 #270.81 的前 6 秒分别跑 <strong>47.67、47.88 米</strong>。阶梯 #199.16 却跑出 <strong>9.87、17.50 米</strong>，成绩随步长变化并不单调。它确实能持续上楼，20.32 米这一个数字需要连同步长一起引用。</p>
+<p><strong>最值得保留的结论是大球的单向触地机制。</strong> 它既有逐步接触记录和关节冻结实验的证据，也经得住细步长与长赛程复核。改变步长同时影响积分和碰撞求解，不能据此把所有差异归因于某一次碰撞，更不能把仿真纪录当成实物验证。</p>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../evo2/web/index.html">打开回放 ↗</a></nav></html>

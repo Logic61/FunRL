@@ -1,0 +1,4 @@
+mode,edit,n,positive,natural,leftOK,rightOK,both,rightMinusLeft
+voluntary,impose,1536,875,370,481,269,0,-0.028463066820127857
+binding,impose,1536,0,1536,1536,932,932,0.47911372812078434
+split,impose,1536,658,423,654,222,0,-0.020988434179702274

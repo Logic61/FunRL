@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两个 AI 共用一条裤子 · FunRL</title><link rel="stylesheet" href="../nav.css"><link rel="icon" href="../mark.png">
+<link rel="stylesheet" href="style.css">
+<div class="funrl-nav"><a href="../index.html#experiments">← FunRL　实验图鉴</a></div><main>
+<header><div><b class="brand"><i></i>FunRL</b><a href="seeds.html">8 组换腿实验</a></div>
+<label>回放选择 <select id="clips"></select></label></header>
+<h1>两个 AI 共用一条裤子<span>。</span></h1>
+<p class="intro">小红管左腿，小蓝管右腿。它们各自控制髋、膝、踝，靠同一副骨盆感知彼此。 <a href="withdrawal.html">撤掉惩罚，还会换脚吗？</a></p>
+<div class="layout">
+<section class="player">
+<div id="stage">
+<div class="overlay"><strong id="distance"></strong><small id="speed"></small></div>
+<button id="camera">切换侧视</button>
+<div id="result"></div>
+</div>
+<div class="controls">
+<button id="play" aria-label="播放或暂停"></button>
+<button id="back" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+<output id="time"></output>
+<select id="rate" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option></select>
+</div>
+<div class="timeline">
+<div><span>触地</span><b class="red">左</b><b class="blue">右</b></div>
+<div class="strip"><input aria-label="回放时间" id="scrub" type="range" min="0" value="0"><canvas id="raster" height="44"></canvas><i id="needle"></i></div>
+</div>
+</section>
+<aside>
+<h2 id="clipName"></h2><p class="meta" id="meta"></p>
+<div class="heads"><b class="red">小红 · 左腿</b><b class="blue">小蓝 · 右腿</b></div>
+<div id="telemetry"></div>
+<small>力矩单位 N·m，横条从中线向两侧表示正负方向。</small>
+<div class="summary"><h3 id="evalTitle"></h3><div id="metrics"></div></div>
+</aside>
+</div>
+<section id="cross" hidden><h2>换腿大会</h2><p>行选左腿，列选右腿。格内为平均回报，颜色越深，回报越高。点击格子回看该组合的第一局。</p><div id="matrix"></div></section>
+<footer>MuJoCo · 平面动力学　 /　 Three.js · 轨迹回放　 /　 每帧 30 ms</footer>
+</main>
+<script src="build/three.min.js"></script>
+<script src="data.js"></script>
+<script src="scene.js"></script>
+<script src="player.js"></script>
+</html>

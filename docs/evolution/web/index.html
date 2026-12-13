@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生命还会长出腿吗？ · FunRL</title><link rel="stylesheet" href="../../nav.css"><link rel="icon" href="../../mark.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body><div class="funrl-nav"><a href="../../index.html#experiments">← FunRL　实验图鉴</a></div>
+<main>
+<header>
+  <canvas width="70" height="60" id="mark" aria-hidden="true"></canvas>
+  <strong>FunRL</strong><span class="brand">演化观察室</span>
+  <a href="island.html" class="learn-link">生态缸</a>
+  <a href="neural.html" class="learn-link">神经学习</a>
+  <button id="about">实验说明</button>
+  
+</header>
+<div class="intro">
+  <h1>生命还会长出腿吗？</h1>
+  <select id="run" aria-label="选择实验"></select>
+</div>
+<div role="status" id="status" hidden></div>
+<div class="layout">
+  <section class="player">
+    <div class="viewport">
+      <canvas id="view" aria-label="二维物理模拟回放，镜头跟随质心"></canvas>
+      <div class="hud"><span id="planet"></span><span id="distance"></span></div>
+    </div>
+    <div class="controls">
+      <button id="play">暂停</button>
+      <input id="time" type="range" aria-label="播放时间" step=".005" min="0" max="4" value="0">
+      <output id="clock"></output>
+      <select id="speed" aria-label="回放速度">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option>
+      </select>
+    </div>
+  </section>
+  <aside>
+    <div class="row"><h2 id="gen"></h2><span id="count"></span></div>
+    <p id="desc"></p>
+    <dl>
+      <div><dt>前进距离</dt><dd id="meters"></dd></div>
+      <div><dt>机械功</dt><dd id="work"></dd></div>
+      <div><dt>骨杆 / 关节</dt><dd id="bones"></dd></div>
+      <div><dt>运动频率</dt><dd id="freq"></dd></div>
+    </dl>
+    <div class="row charthead">适应度<span class="legend">冠军<i></i>中位数</span></div>
+    <canvas id="plot" aria-label="各代适应度，点击切换代数"></canvas>
+    <div class="row genbar"><button id="prev" aria-label="上一代">−</button><input type="range" id="generation" aria-label="代数" min="0"><button id="next" aria-label="下一代">＋</button></div>
+  </aside>
+</div>
+<section class="shelf">
+  <div class="row"><h2>演化图鉴</h2><div class="tabs"><button id="winners">历代冠军</button><button id="family">冠军祖先</button></div></div>
+  <div id="strip"></div>
+  <p id="note"></p>
+</section>
+<section class="trials">
+  <div><h2>星际运动会</h2><p>把末代冠军送到四个世界，身体和节律都保持原样。点选场地看回放。</p>
+  <div id="worlds"></div></div>
+  <div><h2>换个姿势出发</h2><p id="robust"></p><div id="dots"></div></div>
+</section>
+<section id="intervene" hidden>
+  <h2>少摆一根杆，会怎样？</h2>
+  <p>逐个把末代冠军的关节目标固定在静息角，保留电机弹性、杆的质量和其他关节的节律。点选回放，蓝色标出改动的骨杆。</p>
+  <div id="probes"></div>
+</section>
+<details><summary>查看当前个体的遗传参数</summary><div id="detail"></div></details>
+</main>
+<dialog id="info">
+<form method="dialog"><button class="close">关闭</button></form>
+<h2>一切从一根杆开始</h2>
+<p>先选「自由演化」，把代数拖回 0。这里没有脚、膝盖或行走的指令。第一轮，每个后代都增加一根杆、一个铰链和一组节律参数。此后可以继续生长、缩短、分叉、脱落，或只改变摆动方式。</p>
+<p>「固定三杆」把身体固定，只允许改变各关节的摆动幅度、相位、偏置和共享频率。这两种起点不同，适合观察各自动作如何形成。</p>
+<h3>怎样胜出？</h3>
+<p>预热 1.5 秒后，记录接下来 4 秒的质心水平位移。适应度等于位移减去前后两半位移差绝对值的 55%，再扣除每焦耳绝对机械功 0.002 分。精英直接保留，其他位置由变异后代竞争。</p>
+<p>地面刻度间隔 1 米。深色圆环是关节，小眼睛标出初始骨杆，只用于展示。下方「冠军祖先」能追踪末代冠军真正的父系。世代冠军之间可能没有直接亲缘关系。</p>
+</dialog>
+</body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>撤掉惩罚，还会换脚吗？ · FunRL</title><link rel="stylesheet" href="../nav.css"><link rel="icon" href="../mark.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="withdrawal.css">
+</head>
+<body><div class="funrl-nav"><a href="../index.html#experiments">← FunRL　实验图鉴</a></div>
+<main>
+<header>
+  <div><a class="brand" href="index.html"><i></i>FunRL</a><a href="lab.html">四组实验</a><a href="seeds.html">换腿大会</a></div>
+  <a href="#evidence">查看全部种子 ↓</a>
+</header>
+<h1>撤掉惩罚，还会换脚吗<span>？</span></h1>
+<p class="intro" id="answer">同一条花裤衩，两颗独立的大脑。左右腿只能靠身体传递信息。</p>
+<section aria-label="三组同步回放" id="experiment">
+  <div class="switches">
+    <div id="mode" role="group" aria-label="对照方式"></div>
+    <div id="pick" role="group" aria-label="训练种子"></div>
+    <div id="pairPick" role="group" aria-label="换腿前的权重" hidden></div>
+  </div>
+  <div id="tracks"></div>
+  <div class="transport">
+    <button id="toggle" aria-label="播放或暂停">播放</button>
+    <output id="stamp"></output>
+    <input type="range" id="position" min="0" max="300" step="1" value="0" aria-label="同步回放时间">
+    <select id="speed" aria-label="回放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option></select>
+    <button id="angle">切换侧视</button>
+  </div>
+  <div class="hint"><p id="setup"></p><p><b class="red">红色为左脚触地</b>　<b class="blue">蓝色为右脚触地</b></p></div>
+  <p id="fallback" role="status" hidden>当前浏览器无法绘制 WebGL 画面。仍可查看脚底触地、位移与统计。</p>
+</section>
+<section id="evidence">
+  <div class="section-head">
+    <h2>同一批初态，逐个种子看</h2>
+    <select id="metric" aria-label="显示指标"></select>
+  </div>
+  <p id="definition"></p>
+  <div class="scroll"><table id="results"></table></div>
+  <p class="caption">每列代表一个训练种子，均值列给每个种子相同的权重。点选数值可切换到对应的 9 秒回放。深色表示数值高。</p>
+</section>
+<section id="swaps" hidden>
+  <div class="section-head">
+    <h2>都学会换脚，就能换搭档吗？</h2>
+    <select id="pairMetric" aria-label="换腿指标">
+      <option value="over4">撑满且超过 4 米</option>
+      <option value="qualified">9 秒交替达标</option>
+      <option value="alive">撑满 9 秒</option>
+    </select>
+  </div>
+  <p class="caption">行选小红，列选小蓝。每格显示新初态下 64 局中成功的局数，斜对角是原配。点格子查看配对详情。</p>
+  <div id="maps"></div>
+  <p id="pairDetail" role="status"></p>
+</section>
+<details>
+  <summary>交替、换支撑和扣分怎么算？</summary>
+  <p>一只脚踝向前超过另一只 10 厘米时记为领先，超回去 10 厘米才算一次换位。在中间区域保留上一次的判断。换支撑另算，连续两帧只有一只脚接触地面才确认支撑侧，腾空和双脚触地时沿用上一侧。</p>
+  <p>有惩罚时，前 16 个控制步免罚，之后 12 步线性加到每步扣 0.75 分。换位会清零计时器。只按时间扣分的对照组从不清零，直到下一局。所有评测均按原始任务计分。</p>
+  <p>两条腿各有一个 GRU 策略。两组起点各训练 180 轮。在同一对权重上重建优化器，再训练 48 轮。逐渐撤除从 0.75 线性减到第 16 轮的 0，直接撤除从第 1 轮就归零。</p>
+</details>
+<footer>FunRL　 /　 MuJoCo 平面动力学　 /　 Three.js 轨迹回放　 /　 0 bit · MAPPO　 /　 每帧 30 ms</footer>
+<noscript>请启用 JavaScript 以加载本地轨迹。</noscript>
+</main>
+<script src="build/three.min.js"></script>
+<script src="withdrawal_data.js"></script>
+<script src="withdrawal_cross.js"></script>
+<script src="withdrawal_case.js"></script>
+<script src="withdrawal_motors.js"></script>
+<script src="scene.js"></script>
+<script src="withdrawal.js"></script>
+</body>
+</html>

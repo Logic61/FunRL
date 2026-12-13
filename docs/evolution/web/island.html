@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演化岛 · FunRL</title><link rel="stylesheet" href="../../nav.css"><link rel="icon" href="../../mark.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="island.css">
+<script defer src="vendor/planck.min.js"></script>
+<script defer src="actors.js"></script>
+<script defer src="cortex.js"></script>
+<script defer src="habitat.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="island-view.js"></script>
+<script defer src="island.js"></script>
+</head>
+<body class="island">
+<div class="funrl-nav"><a href="../../index.html#experiments">← FunRL　实验图鉴</a></div><main>
+<header>
+  <canvas width="70" height="60" id="mark" aria-hidden="true"></canvas><strong>FunRL</strong>
+  <nav><b>生态缸</b><a href="field.html">神经与童年</a><a href="neural.html">个体学习</a><a href="index.html">身体演化</a></nav>
+  <button id="help">玩法</button>
+</header>
+<div class="intro">
+ <div><h1>演化岛</h1><span id="seedline"></span></div>
+ <div class="actions"><button id="transplant">迁岛</button><button id="save">存档</button><button id="load">读档</button><button id="new" class="primary">＋ 新世界</button></div>
+</div>
+<section class="tank">
+ <div id="habitat">
+   <canvas id="canvas" aria-label="可编辑的实时二维生态缸"></canvas>
+   <div id="census"><span>存活 <b id="alive"></b></span><span>出生 <b id="born"></b></span><span>死亡 <b id="lost"></b></span><span>连接 <b id="joins"></b></span></div>
+   <div id="zoom"><button id="out" aria-label="缩小">−</button><button id="home" title="显示全岛">全岛</button><button id="in" aria-label="放大">＋</button></div>
+   <div id="notice" role="status" hidden></div>
+ </div>
+ <div class="transport">
+   <button id="play" class="primary">暂停</button><button id="step" title="暂停并前进 0.1 秒">步进</button>
+   <div class="tabs" id="speed"><button>½×</button><button>1×</button><button>2×</button><button>4×</button></div>
+   <time id="elapsed">00:00</time>
+   <label><input type="checkbox" id="rays"> 视线</label><label><input type="checkbox" id="labels"> 编号</label>
+ </div>
+</section>
+<div id="tools" role="group" aria-label="世界工具"></div>
+<p id="hint"></p>
+<section class="columns">
+ <article id="inspector">
+   <div class="row"><h2 id="who">选一个小生物</h2><select id="choose" aria-label="切换个体"></select></div>
+   <div id="animal">
+     <div id="traits"></div>
+     <div class="bar"><div id="energy"></div></div>
+     <p id="life"></p><p id="relations"></p>
+     <div class="mini"><button id="watch">跟随</button><button id="gene">改基因</button><button id="clone">复制</button><button id="free">分开</button></div>
+   </div>
+ </article>
+ <article><div class="row"><h2>世界规则</h2><button id="ruleReset">恢复默认</button></div>
+   <div id="knobs"></div><div id="switches"></div>
+ </article>
+ <article><div class="row"><h2>岛上发生了什么</h2><button id="records">全部统计</button></div>
+   <div id="feed"></div>
+ </article>
+</section>
+<footer>模拟在本页运行，切到后台时暂停。此浏览器会自动记录当前世界。<a href="eco-results.csv" download>生态对照 CSV</a><a href="transplant.csv" download>迁岛实验 CSV</a></footer>
+</main>
+<dialog id="setup">
+ <form id="reseed">
+   <h2>开一个新世界</h2>
+   <label>地形与初始居民<select id="preset"><option value="valley">草谷 · 混合种群</option><option value="colony">浅滩 · 单杆起源</option><option value="lab">工场 · 双杆与沟壑</option><option value="cave">岩洞 · 低顶与台阶</option></select></label>
+   <label>随机种子<input id="seed" type="number" min="0" max="4294967295" required></label>
+   <p id="setupText"></p>
+   <p>创建后会替换当前世界。手动存档会保留。</p>
+   <div class="actions"><button type="button" data-close>返回</button><button class="primary">开始</button></div>
+ </form>
+</dialog>
+<dialog id="guide">
+ <button data-close class="close">关闭</button><h2>试着改变它们的生活</h2>
+ <p>点一只带眼睛的生物，观察它的视线和能量。白色关节连接同一副身体，粉色小菱形连接两个独立个体。淡灰色杆是可捡走的材料，红果提供能量，深色石块可以推动。</p>
+ <p>试试在它面前投一根杆，或挖一道沟。新接上的杆会加入关节网络。个体能主动松开末端，死亡也会留下骨杆。久踩的地面会下陷。最多保留 90 根游离杆。</p>
+ <p>放生捕食者，或者把食物降到零。个体消耗能量，吃饱后分出部分能量繁殖。触碰时双方都愿意才会连接。它们各有自己的大脑和能量，连接时能共享能量，也可能有一方一直受益。</p>
+ <p>每个个体最多 7 根杆，最多同时存活 34 个个体。视线检测地形、食物和其他身体。关掉「视觉」也会免去视觉代谢费。关掉「结群」会解开连接。切换「关节消息」只影响自身的神经网络。</p>
+ <p>观察模式下拖动画面平移，滚轮或右上按钮缩放。空格暂停，步进一次为 0.1 秒。点「存档」保存一个独立快照。关闭网页后时间不会流逝。</p>
+</dialog>
+<dialog id="editor">
+ <form id="editForm"><h2 id="geneName">改基因</h2>
+ <div id="edits"></div>
+ <p>立即改动这个个体，后代会继承并变异。关闭窗口期间世界暂停。</p>
+ <div class="actions"><button type="button" data-close>取消</button><button class="primary">应用</button></div></form>
+</dialog>
+<dialog id="stats"><button class="close" data-close>关闭</button><h2>种群记录</h2>
+  <p>最近十分钟的存活数与个体间连接数</p>
+  <canvas id="population"></canvas><div id="summary"></div>
+  <p id="ancestry"></p>
+  <div class="actions"><button id="download">导出种群记录</button></div>
+</dialog>
+<dialog id="slot"><form id="saveForm"><h2>手动存档</h2><p id="slotInfo"></p>
+  <div class="actions"><button type="button" data-close>取消</button><button class="primary" id="commit">存入</button></div>
+</form></dialog>
+<dialog id="transfer"><form id="transferForm">
+  <h2>祖先能在今天的岛上生活吗？</h2>
+  <label>居民基因<select name="residents"><option value="old">最初的居民</option><option value="living">现在的居民</option></select></label>
+  <label>地形<select name="land"><option value="worn">现在的地面</option><option value="original">初始地面</option></select></label>
+  <p>按初始人口重新开局，保留当前世界规则。现存居民按出生顺序从新到旧取样，人数不足就循环取样。出生能量、食物和材料重置，不带走装上的杆或个体连接。</p>
+  <p>迁岛会替换当前世界。可先存档，再从同一快照尝试不同组合。</p>
+  <div class="actions"><button type="button" data-close>取消</button><button class="primary">迁岛</button></div>
+</form></dialog>
+</body></html>

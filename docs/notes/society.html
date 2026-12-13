@@ -1,0 +1,242 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>谁赢了选票，谁能让裤子转向？ · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a></nav><article><h1>谁赢了选票，谁能让裤子转向？</h1>
+<p>一个镜头可以连放三次。第一次，公布投票结果。第二次，保持每张票不变，宣布相反的结果。第三次，把一位选民的一张票算成十张。三次都从相同的姿势、疲劳、私人偏好和随机数开始。</p>
+<p>这里的「走一步」有个很小的目标。给身体 0.60 秒，沿指定方向移动超过 10 厘米，期间不能摔。每轮从新的随机站姿开始，连做四轮，保留疲劳、上一轮信息和资金。先训练双向驱动，再冻结驱动，让每个执行器学习自己的决策。所有身体都先通过了双向驱动测试。连续走 9 秒另测，见批次说明。</p>
+<p>12 个单向执行器属于双腿。24 块肌肉属于带手臂的人形。32 块肌肉在同一人形上增加了 8 块跨关节肌肉。控制单元数、执行器和身体结构会一起改变。下面比较各自身体内的对照。</p>
+<h2>第四期　赢得多数，能赢得支撑脚吗？</h2>
+<p>每个单位有自己的目的地。自由投票组即使输了，仍按自己的目的地拿奖励。把第一位选民的一票记十次，保持其他条件相同，观察多数方向和身体位移符号是否改变。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>执行器数</th>
+<th align="right">多数方向改变</th>
+<th align="right">位移方向反过来</th>
+<th align="right">真拆成十个控制器时，十人意见不一</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td align="right">38.7%</td>
+<td align="right">1.8%</td>
+<td align="right">99.7%</td>
+</tr>
+<tr>
+<td>24</td>
+<td align="right">32.9%</td>
+<td align="right">3.9%</td>
+<td align="right">100.0%</td>
+</tr>
+<tr>
+<td>32</td>
+<td align="right">43.1%</td>
+<td align="right">4.1%</td>
+<td align="right">99.5%</td>
+</tr>
+</tbody></table></div>
+<p>分母各 1,536 次。位移反向包含小幅晃动。把十个名额重新合成一票时，位移逐局恢复原值。最后一列来自另外训练的模型，每个新控制器最多使用原来十分之一的拉力。</p>
+<p>把所有人的奖励改成服从多数，成绩几乎满分。看一眼票箱就能发现问题。换两批新选民，强行公布左右两个方向，分别观察能不能执行。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>执行器数</th>
+<th align="right">自然投票选右</th>
+<th align="right">自然结果达标</th>
+<th align="right">宣布左后达标</th>
+<th align="right">宣布右后达标</th>
+<th align="right">同一起点两个方向都能达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td align="right">0</td>
+<td align="right">1,536</td>
+<td align="right">1,536</td>
+<td align="right">17</td>
+<td align="right">17</td>
+</tr>
+<tr>
+<td>24</td>
+<td align="right">0</td>
+<td align="right">1,536</td>
+<td align="right">1,536</td>
+<td align="right">932</td>
+<td align="right">932</td>
+</tr>
+<tr>
+<td>32</td>
+<td align="right">1</td>
+<td align="right">1,532</td>
+<td align="right">1,532</td>
+<td align="right">550</td>
+<td align="right">549</td>
+</tr>
+</tbody></table></div>
+<p>自然投票几乎永远选左。即便如此，24 肌肉组也会响应许多从未在这批自然结果中出现过的向右命令。训练过程可能出现过向右票决，不能由测试数据推断训练时从未见过。</p>
+<h2>第五期　工资单里藏着目的地吗？</h2>
+<p>只有大脑知道目标时，用相反目标重新生成报价，分别只替换总额和只替换分配比例。实际任务、起点、雇员的已知信息和抽样随机数保持一致。表中是 1,536 次决策里的达标次数。不同列的干预都与本列箭头左侧的政策配对。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>执行器数</th>
+<th align="right">同薪，换总额</th>
+<th align="right">分人报价，换总额</th>
+<th align="right">分人报价，换比例</th>
+<th align="right">公开目标后，分人报价换比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td align="right">305 → 127</td>
+<td align="right">238 → 191</td>
+<td align="right">238 → 189</td>
+<td align="right">111 → 105</td>
+</tr>
+<tr>
+<td>24</td>
+<td align="right">489 → 160</td>
+<td align="right">675 → 361</td>
+<td align="right">675 → 186</td>
+<td align="right">902 → 493</td>
+</tr>
+<tr>
+<td>32</td>
+<td align="right">970 → 135</td>
+<td align="right">976 → 738</td>
+<td align="right">976 → 216</td>
+<td align="right">1,268 → 617</td>
+</tr>
+</tbody></table></div>
+<p>同薪时，只换分配比例的所有起点都逐一复现原位移。用第一批数据拟合每位雇员的单一报价阈值，在第二批用正反两类等权计算准确率。三种身体的同薪报价分别能让旁观者以 78.7%、80.8%、99.1% 的平衡准确率猜出目标。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>同薪换总额</th>
+<th align="right">种子 901</th>
+<th align="right">种子 902</th>
+<th align="right">种子 903</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td align="right">264 → 88</td>
+<td align="right">18 → 18</td>
+<td align="right">23 → 21</td>
+</tr>
+<tr>
+<td>24</td>
+<td align="right">93 → 85</td>
+<td align="right">354 → 33</td>
+<td align="right">42 → 42</td>
+</tr>
+<tr>
+<td>32</td>
+<td align="right">364 → 22</td>
+<td align="right">243 → 95</td>
+<td align="right">363 → 18</td>
+</tr>
+</tbody></table></div>
+<p>前两种身体的差异主要集中在一个种子。32 肌肉组的三个种子方向一致。报价本身也会改变接单和出力的收益，公开目标后仍有明显的干预效应。由此能确定的是报价含有目标信息、改价影响运动，尚不能把所有影响归给信息传递。</p>
+<p>另一次实验，按独立校准数据找出对位移影响最大的一块肌肉，只把它的工资降至一成。32 肌肉同薪且目标保密时，它的接单率从 62.4% 降至 35.4%。在同一状态恢复原价，接单率复原。这里验证的是即时价格响应。</p>
+<h2>第六期　谁先复工？</h2>
+<p>每组 3 个种子，每个种子 512 次决策。统计自然条件下向目标移动超过 10 厘米且未摔的比例。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>执行器数</th>
+<th align="right">单独议价</th>
+<th align="right">只允许互发消息</th>
+<th align="right">集体提案，可反悔</th>
+<th align="right">集体提案，有承诺</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td align="right">33.9%</td>
+<td align="right">27.0%</td>
+<td align="right">35.4%</td>
+<td align="right">32.0%</td>
+</tr>
+<tr>
+<td>24</td>
+<td align="right">49.3%</td>
+<td align="right">35.7%</td>
+<td align="right">64.1%</td>
+<td align="right">51.8%</td>
+</tr>
+<tr>
+<td>32</td>
+<td align="right">49.9%</td>
+<td align="right">13.7%</td>
+<td align="right">52.6%</td>
+<td align="right">53.8%</td>
+</tr>
+</tbody></table></div>
+<p>24 肌肉组允许共同提案后，任务达标率较高，扣除用力成本和会费后的肌肉平均净收益却从 0.057 降到 0.041。三个身体里，可反悔组的平均入会率只有约 4% 到 6%。上述比较同时包括训练过程与制度变化，无法证明单次入会会带来同样的结果。</p>
+<p>一场集体停工要求至少两位同意共同停工的成员真的拒单。另取 16 批新起点，每种制度和身体共 3,072 串四轮任务，每串只看第一次停工。挑出当时实际拒单者中、独立校准时对位移影响最大的一位，私下加价最多 1.5。其余人的合同和行动随机数不变。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>执行器数</th>
+<th align="right">可反悔组出现停工</th>
+<th align="right">加薪后接单</th>
+<th align="right">停工结束</th>
+<th align="right">只保留该成员出力仍达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td align="right">67</td>
+<td align="right">44</td>
+<td align="right">40</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>24</td>
+<td align="right">347</td>
+<td align="right">147</td>
+<td align="right">129</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>32</td>
+<td align="right">457</td>
+<td align="right">181</td>
+<td align="right">135</td>
+<td align="right">13</td>
+</tr>
+</tbody></table></div>
+<p>一位成员接单后，仍可能有至少两位其他成员停工。断开其他执行器后，常常连一步也挪不出来。有约束性承诺的三组分别出现 22、326、342 次首次停工。规则禁止毁约，复工数为零是预期的程序校验。</p>
+<h2>数据和复核</h2>
+<p>99 个训练条件与种子组合，共 50,688 次自然决策。每种身体的 11 种处理分别核对了权重校验值、逐局键、资金守恒、人员账目和配对分母。每串四轮会共享疲劳与资金，测试起点、轮次和反事实分支均不能当成新的训练种子。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>身体</th>
+<th>逐种子</th>
+<th>票决复验</th>
+<th>工资复验</th>
+<th>集体停工</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td><a href="../runs/coordination/society/m12/audited.csv">汇总</a></td>
+<td><a href="../runs/coordination/society/m12/mandate_audit.csv">方向</a></td>
+<td><a href="../runs/coordination/society/m12/wage_signal_audit.csv">报价</a></td>
+<td><a href="../runs/coordination/society/m12/walkout.csv">逐串数据</a></td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="../runs/coordination/society/m24/audited.csv">汇总</a></td>
+<td><a href="../runs/coordination/society/m24/mandate_audit.csv">方向</a></td>
+<td><a href="../runs/coordination/society/m24/wage_signal_audit.csv">报价</a></td>
+<td><a href="../runs/coordination/society/m24/walkout.csv">逐串数据</a></td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="../runs/coordination/society/m32/audited.csv">汇总</a></td>
+<td><a href="../runs/coordination/society/m32/mandate_audit.csv">方向</a></td>
+<td><a href="../runs/coordination/society/m32/wage_signal_audit.csv">报价</a></td>
+<td><a href="../runs/coordination/society/m32/walkout.csv">逐串数据</a></td>
+</tr>
+</tbody></table></div>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a></nav></html>

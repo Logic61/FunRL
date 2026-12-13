@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生来就会，还是后来学会？ · FunRL</title><link rel="stylesheet" href="../../nav.css"><link rel="icon" href="../../mark.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="neural.css">
+<script defer src="neural-data.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="neural.js"></script>
+</head>
+<body><div class="funrl-nav"><a href="../../index.html#experiments">← FunRL　实验图鉴</a></div>
+<main>
+<header>
+  <canvas width="70" height="60" id="mark" aria-hidden="true"></canvas>
+  <strong>FunRL</strong><span class="brand">神经学习室</span>
+  <a href="island.html">生态缸</a>
+  <a href="index.html">返回身体演化</a>
+  <button id="about">实验说明</button>
+</header>
+<div class="intro">
+  <h1>它是怎么学会走的？</h1>
+  <select id="run" aria-label="实验对象"></select>
+</div>
+<nav id="modes" aria-label="实验类型">
+  <button data-mode="study">从零学习</button>
+  <button data-mode="push">中途推一下</button>
+  <button data-mode="grow">长出新骨杆</button>
+  <button data-mode="rhythm">对战旧节律</button>
+</nav>
+<p id="story"></p>
+<div id="kicks" hidden>
+  <span>水平速度变化</span>
+  <div class="tabs"></div>
+</div>
+<section class="duet" aria-label="同起点同步回放">
+  <div id="panes"></div>
+  <div class="controls">
+    <button id="play">暂停</button>
+    <input id="time" type="range" step=".005" min="0" max="4" value="0" aria-label="回放时间">
+    <output id="clock"></output>
+    <select id="speed" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</section>
+<div id="caption"></div>
+<section id="learning">
+  <div class="row"><h2>学习进度</h2><span id="budget"></span></div>
+  <div id="steps" aria-label="选择训练轮次"></div>
+  <p>点选轮次，右边的个体就会回到那个阶段。柱高表示平均位移，单位为米。</p>
+</section>
+<section id="children" hidden>
+  <div class="row"><h2>后代的第一课</h2><div class="tabs"><button id="birth">刚出生</button><button id="after">学习后</button></div></div>
+  <p id="familyInfo"></p><div id="selection"></div>
+</section>
+<section id="signals">
+  <div class="row"><h2>关节在做什么？</h2><select id="joint" aria-label="查看关节"></select></div>
+  <div id="plots"></div>
+  <p>橙线是关节目标，深绿线是实际角度，均按关节活动范围归一化。下方绿色短线表示该杆接近地面。点图可以定格。</p>
+</section>
+<details>
+  <summary>查看每组起步的结果</summary>
+  <div class="scroll"><table id="raw"></table></div>
+</details>
+<footer><a href="neural-data.csv" download>下载整组数据</a></footer>
+</main>
+<dialog id="info">
+<form method="dialog"><button class="close">关闭</button></form>
+<h2>同一副骨架，换一套大脑</h2>
+<p>取上一轮地球冠军的身体。每根杆都有一个神经节点，读取角度、速度、近地信号和一个公共时钟。父杆与子杆交换两轮信息，所有关节共用一组权重，每秒输出 20 次目标角。</p>
+<p>训练采用 PPO 强化学习。奖励它向右移动，同时扣掉一部分机械功。每轮 32 个体同时练习，每局 5.5 秒。比较时略过前 1.5 秒，观察后 4 秒。</p>
+<p>评测时关闭随机探索。两边使用同一批起始倾角和时钟相位。画面固定播放第 1 局，镜头跟随质心，地面刻度相隔 1 米。下方可展开逐局数据。</p>
+<p>“中途推一下”给两边相同的水平速度变化。左边重放未受推时的关节目标，右边继续感知。两边的关节伺服器都还在工作。</p>
+<p>“长出新骨杆”让同一副新身体分别使用随机网络和父代的网络。两者随后接受等量练习。外层筛选另用 12 组验证起步，图中的 24 组测试起步不参与筛选。</p>
+</dialog>
+</body></html>

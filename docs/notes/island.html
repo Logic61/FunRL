@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>演化岛 · 二维自由实验 · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../evolution/web/island.html">打开回放 ↗</a></nav><article><h1>演化岛 · 二维自由实验</h1>
+<p>这轮沿用 V2 的两副身体、两套网络，做两类实验。神经干预与童年实验在 MuJoCo 中训练和复测。生态缸在浏览器里用 Planck 动态建立、拆除物理关节。两边的位移不直接比较。</p>
+<h2>可以怎么玩</h2>
+<ol>
+<li>新建「工场」，种子填 61。选 1 号，点「跟随」。看它从两根杆起步，接上新的杆。浅蓝关节是后装的，灰色是可利用的游离材料。点「拆卸」能把末梢留在地上。</li>
+<li>新建「浅滩」，18 个个体都从单杆开始。找一对用粉色菱形连起来的居民，观察它们的能量和受力。关闭「结群」可拆开全部跨个体连接。</li>
+<li>在「草谷」里先存档，然后挖沟、筑墙、减少落果，或放进捕食者。读档后试另一种干预。改基因可以更换个体的大脑、眼睛和行为倾向。也可以复制某个个体的基因再改动其中一个作比较。</li>
+<li>开「岩洞」，点「视线」看各个感受器探测到了什么。红线命中食物。根杆上的卡通眼睛只标记个体，实际射线可以长在其他杆上，数量也可以是 0。</li>
+<li>运行一段时间后点「迁岛」，从初始居民或现存居民取基因，再选旧地形或当前地面。出生数量、能量、食物、散杆、石块按实验规则统一重建。现存者从最新出生的开始取样，不足时循环。保留踩过的地面不包含保留活动物体的位置。</li>
+</ol>
+<p>存档按浏览器和来源隔离，双击打开和 HTTP 访问通常不共用存档。页面转到后台或打开弹窗时暂停。每 10 秒及离开页面时尝试自动保存，另有独立手动存档位。恢复时重建物理约束，不保存求解器碰撞缓存，后续可能分岔。统计窗口可以导出本次家谱、世界设置、最近 36 个事件和最近 600 秒的种群曲线。</p>
+<h2>V2.1 · 一次只换一个条件</h2>
+<p>地球 11 号与 43 号的第 100 轮控制器，沿用 V2 的仿真和计分时段。测试换到种子 92371 的 32 组初态，结果为 4 秒平均水平位移，单位米。详情见 <a href="../evolution/web/field-data.csv">逐局数据</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>身体</th>
+<th align="right">完整</th>
+<th align="right">互换网络</th>
+<th align="right">取消时钟</th>
+<th align="right">切断消息</th>
+<th align="right">两者都关</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11 号</td>
+<td align="right">6.55</td>
+<td align="right">0.15</td>
+<td align="right">6.61</td>
+<td align="right">−0.15</td>
+<td align="right">−0.23</td>
+</tr>
+<tr>
+<td>43 号</td>
+<td align="right">6.39</td>
+<td align="right">0.01</td>
+<td align="right">6.41</td>
+<td align="right">0.99</td>
+<td align="right">1.01</td>
+</tr>
+</tbody></table></div>
+<p>时钟干预将两路公共相位输入清零。消息干预将图邻接矩阵清零，仍有物理耦合、上次动作和本地感觉。两套策略都能在没有外部节拍的情况下运动。当前网络为前馈网络，上次控制量和物理状态构成反馈，尚未定位节律的来源。换脑可直接运行，但原网络与身体之间的配合难以迁移。</p>
+<p>预热前去掉第 2 杆，11 号走 0.58 米，另练 40 轮后走 1.06 米。只去掉第 3 杆走 0.18 米。43 号分别去掉第 3、4 杆后走 0.02 和 2.20 米。11 号在无时钟条件另练后走 6.43 米。两次适应均用 seed 710、每轮 16 局、总计 70,400 次决策。</p>
+<h2>V2.3 · 延长童年能否改变入选结果</h2>
+<p>三组都从 11 号的同一份网络出发。每代保留原身体、增加一杆、其他身体突变各一份。候选继承父代权重，按组别接受 0、8 或 76 轮 PPO 练习，每轮 12 局，每局 110 次决策。使用新优化器，初始学习率 0.0006。各代身体突变种子为 279 加代数，练习种子为 6000 加代数。用另外 12 局验证（种子 80119），按 V1 适应度选亲本。所有 27 个候选均保留权重。表中为独立测试的 32 局平均位移，单位米。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>每个候选的练习量</th>
+<th align="right">第一代增杆</th>
+<th align="right">第二代增杆</th>
+<th align="right">第三代增杆</th>
+<th align="right">第三代入选者</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td align="right">2.87</td>
+<td align="right">2.46</td>
+<td align="right">0.10</td>
+<td align="right">6.55</td>
+</tr>
+<tr>
+<td>10,560</td>
+<td align="right">3.35</td>
+<td align="right">2.63</td>
+<td align="right">0.01</td>
+<td align="right">6.07</td>
+</tr>
+<tr>
+<td>100,320</td>
+<td align="right">5.93</td>
+<td align="right">5.00</td>
+<td align="right">3.42</td>
+<td align="right">6.94</td>
+</tr>
+</tbody></table></div>
+<p>三组的三代选择都保留了三杆身体。延长练习帮助增杆候选提高位移，未让它们胜出。只有第一代的出生权重完全相同，之后亲本随各自训练历史变化。这是固定代数、不同总计算量的小规模实验，不能推断长期形态复杂度或鲍德温效应。</p>
+<h2>V2.2 与 V2.4 至 V2.7 · 同一个连续世界</h2>
+<ul>
+<li>物理步长 1/60 秒，神经策略每秒运行 20 次。原始权重从 PyTorch 导出，用 JavaScript 在当前有向身体树上做两轮图消息传递。24 个相同输入状态的最大动作绝对误差低于 1e−6。该检查只验证网络推理。生态缸的碰撞、关节和近地感觉与 MuJoCo 有差异。</li>
+<li>个体继承两个已训练脑型之一，网络权重冻结。新生时可变异尺寸、天生杆数、肌力、眼数、视距、安装位置、方向、扫描、动作增益、摩擦、连接、共享、繁殖和寿命等。视觉经射线检测目标与距离，作为额外的动作偏置和接杆条件。它有代谢成本。触觉来自实际接触。取消视觉同时免除视觉成本。</li>
+<li>接触游离杆后，接纳阈值取决于基因、负载、感受器和能量。新杆在接触点铰接并进入控制图。脱落条件还考虑关节受力，只有叶节点可以主动脱落。死亡把整副身体留作散杆。散杆和石头始终可以改变地面上的碰撞和支撑关系。</li>
+<li>个体接触时双方都接受才建立独立的跨个体关节，可以主动退出。连接关节的目标由双方的节律、肌力和感觉共同决定。能量按差额和共享意愿转移，有夺取能力的个体还可以在接触时抢能量。单个个体代谢、繁殖、死亡，群体没有统一繁殖机制。</li>
+<li>进食和转移补充能量，杆数、动作、视觉和夺取能力消耗能量。至少 4 秒大且能量达到遗传门槛后，子代分得 43%，亲本留下 52%，其余作为繁殖成本。耗尽或超过遗传寿命即死亡。没有按向右位移直接筛选的规则。</li>
+<li>频繁触地会使局部下陷，部分土向邻格移动。地形和动过的石块留给后代。每个个体上限 7 杆、3 个社会连接，最多同时 34 个体。过多游离杆按脱离时间清理，保留最近 90 根。存活数有限，允许真正灭绝。</li>
+</ul>
+<h3>观察记录</h3>
+<p>Node 中从种子 61 启动，每组各跑 120 秒，无玩家干预。最大群体按每秒一次的连接分量快照统计。记录见 <a href="../evolution/web/eco-results.csv">生态对照</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>初始世界</th>
+<th align="right">末存活</th>
+<th align="right">出生</th>
+<th align="right">死亡</th>
+<th align="right">最大群体</th>
+<th align="right">接用他人旧杆次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>草谷</td>
+<td align="right">10</td>
+<td align="right">13</td>
+<td align="right">14</td>
+<td align="right">5</td>
+<td align="right">31</td>
+</tr>
+<tr>
+<td>草谷关视觉</td>
+<td align="right">11</td>
+<td align="right">16</td>
+<td align="right">16</td>
+<td align="right">4</td>
+<td align="right">55</td>
+</tr>
+<tr>
+<td>草谷禁止自主装卸</td>
+<td align="right">13</td>
+<td align="right">16</td>
+<td align="right">14</td>
+<td align="right">6</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>浅滩</td>
+<td align="right">11</td>
+<td align="right">16</td>
+<td align="right">23</td>
+<td align="right">5</td>
+<td align="right">33</td>
+</tr>
+<tr>
+<td>浅滩禁止结群</td>
+<td align="right">15</td>
+<td align="right">22</td>
+<td align="right">25</td>
+<td align="right">1</td>
+<td align="right">43</td>
+</tr>
+<tr>
+<td>岩洞</td>
+<td align="right">10</td>
+<td align="right">14</td>
+<td align="right">13</td>
+<td align="right">5</td>
+<td align="right">26</td>
+</tr>
+<tr>
+<td>工场</td>
+<td align="right">2</td>
+<td align="right">10</td>
+<td align="right">12</td>
+<td align="right">4</td>
+<td align="right">72</td>
+</tr>
+</tbody></table></div>
+<p><a href="../evolution/web/transplant.csv">迁岛对照</a>先让草谷运行 120 秒，随后四种组合各从 11 个体开始再跑 60 秒。初始居民在初始地面和旧地面分别存活 20、19 个，现存居民的基因在这两种地面分别存活 17、20 个。数字含后代，现存者有 10 个，按规则补一份重复样本。</p>
+<p>只有一个生态种子。关掉机制后个体接触、随机数消耗和后续食物位置都可能分岔。接杆、断开、共享和侵蚀属于提供的机制。统计显示了实际发生的次数，尚未证明主动造桥、稳定分工、适应性环境改造或群体生命的出现。</p>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../evolution/web/island.html">打开回放 ↗</a></nav></html>

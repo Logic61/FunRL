@@ -1,0 +1,406 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一脚迈出去以后，还能听得懂「停」吗？ · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../web/withdrawal.html">打开回放 ↗</a></nav><article><h1>第一脚迈出去以后，还能听得懂「停」吗？</h1>
+<h2>它们会记住交替吗？</h2>
+<p>沿用老身体，选 S53、S61、S23。取各自第 180 轮的权重，继续训练 180 轮，最后所有组用同样的小学习率、不加换位惩罚，再训练 48 轮。每个时点都测两批 64 个起点。达标要求 9 秒不摔、前进超过 4 米、左右脚踝领先位置互换至少 8 次，且最后 6 秒内至少 4 次。每列分母为 384。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>前 180 轮</th>
+<th>后 180 轮</th>
+<th align="right">第 360 轮达标</th>
+<th align="right">撤除 48 轮后达标</th>
+<th align="right">最后平均位移</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无惩罚</td>
+<td>无惩罚</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8.34 m</td>
+</tr>
+<tr>
+<td>无惩罚</td>
+<td>不换位要扣分</td>
+<td align="right">369</td>
+<td align="right">319</td>
+<td align="right">13.83 m</td>
+</tr>
+<tr>
+<td>不换位要扣分</td>
+<td>无惩罚</td>
+<td align="right">257</td>
+<td align="right">307</td>
+<td align="right">16.53 m</td>
+</tr>
+<tr>
+<td>不换位要扣分</td>
+<td>不换位要扣分</td>
+<td align="right">384</td>
+<td align="right">384</td>
+<td align="right">17.01 m</td>
+</tr>
+<tr>
+<td>计时目标</td>
+<td>无惩罚</td>
+<td align="right">265</td>
+<td align="right">256</td>
+<td align="right">16.33 m</td>
+</tr>
+</tbody></table></div>
+<p>自由组平均走了八米多，仍然没通过交替测试。给出过交替目标后，有些组合在取消目标后仍保持交替。具体的开始轮次要看独立确认批，不能从三个种子直接推断。见<a href="../runs/coordination/timing/pilot/matched.csv">初筛明细</a>。</p>
+<h3>再试 168 条分支</h3>
+<p>计时实验复用了 8 对老搭档，包含初筛的 3 对。每对 5 条主线，外加 8 个开始时刻各 2 条对照，合计 168 条。每条分支在第 360、408 轮各测两批。下表各格分母 1,024。两种训练都在分叉处重启优化器，沿用各自相同的父策略和训练随机种子。表头的轮数是分叉点。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>训练历史</th>
+<th align="right">20</th>
+<th align="right">40</th>
+<th align="right">60</th>
+<th align="right">80</th>
+<th align="right">100</th>
+<th align="right">120</th>
+<th align="right">140</th>
+<th align="right">160</th>
+<th align="right">180</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开始扣分，测第 360 轮</td>
+<td align="right">1,023</td>
+<td align="right">899</td>
+<td align="right">994</td>
+<td align="right">897</td>
+<td align="right">890</td>
+<td align="right">722</td>
+<td align="right">778</td>
+<td align="right">878</td>
+<td align="right">793</td>
+</tr>
+<tr>
+<td>撤除后，测第 408 轮</td>
+<td align="right">1,024</td>
+<td align="right">1,023</td>
+<td align="right">1,018</td>
+<td align="right">893</td>
+<td align="right">891</td>
+<td align="right">742</td>
+<td align="right">690</td>
+<td align="right">800</td>
+<td align="right">732</td>
+</tr>
+<tr>
+<td>始终不扣，测第 360 轮</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td>始终不扣，测第 408 轮</td>
+<td align="right">127</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">128</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">122</td>
+</tr>
+</tbody></table></div>
+<p>早期开始训练交替的分支在撤除后表现最好。开始得越早，带惩罚的训练也越久，这两个变量还没拆开。第 20、120、180 轮分叉的自由组也出现了高分，分别几乎全来自 S61、S53、S43。见<a href="../runs/coordination/timing/confirm/matched_onset.csv">全部 672 行</a>。</p>
+<h3>没有谁教它们换脚</h3>
+<p>取上述三条始终不加交替惩罚、没有显式信道的高分分支。用第 360 轮作旧腿，最后 48 轮采用较低固定学习率和新的优化器，得到第 408 轮新腿。从起步就组装四种新旧组合，闭环行走。以下每格来自同一批 512 个新起点。更严格的两列只调整领步的距离判据，重算同一批新腿的轨迹。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th align="right">旧双腿</th>
+<th align="right">只更新左腿</th>
+<th align="right">只更新右腿</th>
+<th align="right">更新双腿</th>
+<th align="right">双新腿，15 cm</th>
+<th align="right">双新腿，20 cm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S53，第 120 轮分叉</td>
+<td align="right">0</td>
+<td align="right">11</td>
+<td align="right">180</td>
+<td align="right">512</td>
+<td align="right">497</td>
+<td align="right">276</td>
+</tr>
+<tr>
+<td>S43，第 180 轮分叉</td>
+<td align="right">73</td>
+<td align="right">217</td>
+<td align="right">359</td>
+<td align="right">464</td>
+<td align="right">422</td>
+<td align="right">331</td>
+</tr>
+<tr>
+<td>S61，第 20 轮分叉</td>
+<td align="right">43</td>
+<td align="right">435</td>
+<td align="right">69</td>
+<td align="right">511</td>
+<td align="right">426</td>
+<td align="right">35</td>
+</tr>
+</tbody></table></div>
+<p>S53 的新腿平均走 13.47 米，右踝领先超过 10 厘米的帧占 80.5%，左踝领先的只占 8.4%。S61 刚好相反，左踝领先的帧占 77.0%。<strong>频繁换位和长期偏向一侧可以同时发生。</strong> 对 S53 只换右腿改善更多，S61 则是左腿。固定同一侧总是有利的说法在这里不成立。三个例子从 72 条无惩罚分支中事后挑出，彼此共享部分训练历史，不能当成普遍出现的比例。S53 这里采用早期分叉出来的权重，与第一期换腿演示里的 S53 有不同训练历史。</p>
+<h2>把两个大脑做得一样，能更容易学会换脚吗？</h2>
+<p>换到新二维身体，所有组都在连续 16 帧不换位后开始扣分，系数为 0.75。训练 180 轮后，在两个独立批次各测 64 局。下表的「行走」只要求生存 9 秒、前进超过 4 米。「交替」还要求全程至少换位 8 次，最后 6 秒至少 4 次。初筛为 201 至 203 三个种子，确认用 301 至 308 八个新种子。两批都从头训练。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>两个策略的关系</th>
+<th align="right">初筛行走 / 384</th>
+<th align="right">初筛交替 / 384</th>
+<th align="right">确认行走 / 1,024</th>
+<th align="right">确认交替 / 1,024</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>独立初始化</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>仅复制初始权重</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">48</td>
+<td align="right">21</td>
+</tr>
+<tr>
+<td>镜像模仿辅助损失</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>训练中同步权重</td>
+<td align="right">53</td>
+<td align="right">52</td>
+<td align="right">6</td>
+<td align="right">1</td>
+</tr>
+</tbody></table></div>
+<p>初筛中同步权重的 52 次交替全部来自 S201。确认批仅复制初始权重的 21 次交替全部来自 S301，其中两批分别为 9、12。没看到能在多个训练种子上稳定复现的领先方法。每组的独立训练样本量只有 3 或 8，不能把 1,024 个起点当成 1,024 次独立训练。</p>
+<p>从独立组第 180 轮出发，重置优化器，以较低学习率再练 48 轮。表中每格是 1,024 局的<strong>行走</strong>通过数。第 2 列先换到新身体，保留原权重。第 4 列换回原身体，保留适应后的权重。第 5 列又练 48 轮。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>训练时的身体</th>
+<th align="right">刚换上</th>
+<th align="right">适应后</th>
+<th align="right">刚恢复</th>
+<th align="right">恢复后再练</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不变</td>
+<td align="right">0</td>
+<td align="right">95</td>
+<td align="right">95</td>
+<td align="right">65</td>
+</tr>
+<tr>
+<td>左腿剩九成力</td>
+<td align="right">0</td>
+<td align="right">28</td>
+<td align="right">24</td>
+<td align="right">89</td>
+</tr>
+<tr>
+<td>右腿剩九成力</td>
+<td align="right">0</td>
+<td align="right">9</td>
+<td align="right">58</td>
+<td align="right">95</td>
+</tr>
+<tr>
+<td>左腿剩七成力</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">33</td>
+</tr>
+<tr>
+<td>右腿剩七成力</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">38</td>
+</tr>
+<tr>
+<td>左腿剩五成力</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>右腿剩五成力</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">9</td>
+</tr>
+</tbody></table></div>
+<p>不改变身体，单靠续训就有 95 局走过 4 米，其中 79 局通过交替。95 局中有 84 局来自 S306。单看恢复后的成绩，很容易把正常学习误认为从损伤中获得的收益。</p>
+<p><a href="../runs/coordination/bench/pilot/sym_crossings.csv">初筛</a> · <a href="../runs/coordination/bench/confirm/sym_crossings.csv">确认</a> · <a href="../runs/coordination/bench/confirm/sym_reversible.csv">即时干预和适应</a> · <a href="../runs/coordination/bench/confirm/sym_back.csv">恢复续训</a></p>
+<h2>宿舍和教学楼，哪边赢了？</h2>
+<p>小红想去左边 3 米处的宿舍，小蓝想去右边 3 米处的教学楼。这里统计撑到最后且终点距任一目标小于 50 厘米的局数。把个人利益权重 β 设为 0、0.1、0.25、0.5、1、2、4、8。每档单独从零训练 180 轮，两批的八档都没有达标。另两组从低到高或从高到低依次训练，每档继承上一档的策略，再练 180 轮。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th align="right">β</th>
+<th align="right">初筛 / 384</th>
+<th align="right">确认 / 1,024</th>
+<th>确认批的贡献</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>从高到低</td>
+<td align="right">4</td>
+<td align="right">62</td>
+<td align="right">0</td>
+<td>无</td>
+</tr>
+<tr>
+<td>从高到低</td>
+<td align="right">2</td>
+<td align="right">9</td>
+<td align="right">132</td>
+<td>S305 占 35，S306 占 97</td>
+</tr>
+<tr>
+<td>从高到低</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">136</td>
+<td>S302 占 12，S305 占 124</td>
+</tr>
+<tr>
+<td>从低到高</td>
+<td align="right">8</td>
+<td align="right">0</td>
+<td align="right">86</td>
+<td>S306 占 62，S307 占 24</td>
+</tr>
+</tbody></table></div>
+<p>其余档位均为零。所有达标终点都在宿舍一侧。不同档位的累计训练量不同，方向与身体结构也未对调，无法据此认定小红拥有支配权。再要求两边都访问，日程往返和私人需求两类任务都没有达标，尚无跨轮互惠证据。<a href="../runs/coordination/bench/confirm/cold.csv">固定权重</a> · <a href="../runs/coordination/bench/confirm/down4.csv">从高到低 β=1</a> · <a href="../runs/coordination/bench/confirm/up7.csv">从低到高 β=8</a> · <a href="../runs/coordination/bench/confirm/recurring.csv">连续任务</a></p>
+<h2>首包全对，为什么绿灯还是不走？</h2>
+<p>新二维身体从头训练，首轮每组 3 个种子，各 128 局。第 3 秒起执行只有小红提前知道的指令。原标准要求撑满 9 秒，全程速度平均绝对误差低于 0.35 m/s。四列计数互斥。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th align="right">预告前倒下</th>
+<th align="right">预告后倒下</th>
+<th align="right">撑满但速度没跟上</th>
+<th align="right">通过</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无线</td>
+<td align="right">24</td>
+<td align="right">0</td>
+<td align="right">281</td>
+<td align="right">79</td>
+</tr>
+<tr>
+<td>1 bit</td>
+<td align="right">22</td>
+<td align="right">34</td>
+<td align="right">265</td>
+<td align="right">63</td>
+</tr>
+<tr>
+<td>共享全部局部观测</td>
+<td align="right">1</td>
+<td align="right">28</td>
+<td align="right">271</td>
+<td align="right">84</td>
+</tr>
+<tr>
+<td>教过灯色含义的 1 bit</td>
+<td align="right">0</td>
+<td align="right">36</td>
+<td align="right">278</td>
+<td align="right">70</td>
+</tr>
+</tbody></table></div>
+<p>每组中间一段的绿灯有 186 局，四组的通过数都是零。原评分允许某些长时间停住的轨迹在红灯条件下过线。用同一起点分别给红、绿两个指令，教过含义的组在两种指令下各 384 次首包全部正确。指令生效后 0.75 秒，红灯组速度平均绝对误差约 0.086 m/s，绿灯组约 1.012 m/s。翻转第一个包后分别约为 0.091 和 1.006 m/s。误差按各个模型和批次中仍存活的帧计算再等权平均。</p>
+<p><a href="../runs/coordination/bench/pilot/traffic_breakdown.csv">原条件分解</a> · <a href="../runs/coordination/bench/pilot/notice.csv">配对干预</a></p>
+<p>换成 301 至 308 八个训练种子，每组中段绿灯 496 局，15 组均为零通过。集中控制组 495 局撑满仍没跟上。教过约定的 1 bit 组在收到首包的红、绿分支上分别是 907/907 正确。绿灯指令生效后最初 0.75 秒，正常、翻转首包、剪断的速度平均绝对误差分别为 0.978、0.975、0.973 m/s。见<a href="../runs/coordination/bench/confirm/traffic_breakdown.csv">确认批</a>和<a href="../runs/coordination/bench/confirm/notice.csv">干预记录</a>。</p>
+<h2>把世界复制成两份</h2>
+<p>另定短窗标准，先检验指令前有没有正常走，随后复制同一初始条件，看能不能在红灯世界刹住、在绿灯世界继续前进。后续统计两种指令在同一起点都达标的次数。见预设阈值和干预。</p>
+<p>新身体的初筛没有一个起点同时达标。用另一套老身体上由 S23 的走路策略迁移出的四个旧模型检查标准。下表每格分母 128，来自两批新起点。每组只有一个训练检查点。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>预告提前量</th>
+<th align="right">480 ms</th>
+<th align="right">240 ms</th>
+<th align="right">120 ms</th>
+<th align="right">60 ms</th>
+<th align="right">30 ms</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无线</td>
+<td align="right">8</td>
+<td align="right">48</td>
+<td align="right">35</td>
+<td align="right">35</td>
+<td align="right">34</td>
+</tr>
+<tr>
+<td>普通 1 bit</td>
+<td align="right">25</td>
+<td align="right">40</td>
+<td align="right">20</td>
+<td align="right">14</td>
+<td align="right">11</td>
+</tr>
+<tr>
+<td>辅助训练 1 bit</td>
+<td align="right">10</td>
+<td align="right">35</td>
+<td align="right">37</td>
+<td align="right">36</td>
+<td align="right">35</td>
+</tr>
+<tr>
+<td>利益冲突 1 bit</td>
+<td align="right">34</td>
+<td align="right">75</td>
+<td align="right">59</td>
+<td align="right">50</td>
+<td align="right">47</td>
+</tr>
+</tbody></table></div>
+<p>提前 480 ms 时成绩普遍下降。四个策略训练时固定提前 240 ms，这组测试同时改变了预警时间和相对步态的时刻。不同身体、训练预算和初始化之间不能直接作因果比较。旧模型的结果说明这套判据确实可以通过。</p>
+<p>复现命令为 <code>python -c &quot;from coordination.private_cue import timing_control; timing_control()&quot;</code>。见<a href="../runs/coordination/private_cue/timing_control.csv">旧模型</a>和<a href="../runs/coordination/bench/pilot/traffic_curve/curve.csv">新模型</a>。</p>
+<h2>只有左手看见灯时</h2>
+<p>四肢从零训练的六种初筛配置和八种搭档通信配置，正常测试都没有通过走满 9 秒且前进超过 4 米的标准。12 个执行器的六种分权与容量配置也都没有通过。不宜用它们的失败解释陌生搭档兼容性。</p>
+<p>另在第 180 代的 S922 时钟控制上叠加学习动作。240 ms 预告、没有显式通信时，384 对同起点轨迹中 367 对左手在指令生效前有动作差异，365 对右脚也有差异。只禁用左手的额外控制，四肢变化数全为零。差异判据是任一归一化电机指令差超过 0.00001，能捕捉非常微弱的反馈。所有提前量下，初筛没有一个起点能同时通过两个方向的速度要求。这里只能说物理影响传到了其他肢体，还不能说它们会据此执行任务。</p>
+<p><a href="../runs/coordination/bench/pilot/arms.csv">四肢对照</a> · <a href="../runs/coordination/bench/pilot/partners.csv">四肢接线与搭档</a> · <a href="../runs/coordination/bench/pilot/twelve.csv">十二执行器</a> · <a href="../runs/coordination/hand_cue/pilot/curve.csv">左手预告</a></p>
+<p>确认批中无线组右脚出现提前响应的有 951/1,024 对，固定左手的额外输出后为 0/1,024。五种配置在所有提前量上依然没有同一起点两种指令都通过的案例。见<a href="../runs/coordination/hand_cue/confirm/curve.csv">左手确认批</a>。</p>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../web/withdrawal.html">打开回放 ↗</a></nav></html>

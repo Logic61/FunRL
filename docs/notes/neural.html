@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2 · 用同一套关节网络，控制不同的身体 · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../evolution/web/neural.html">打开回放 ↗</a></nav><article><h1>V2 · 用同一套关节网络，控制不同的身体</h1>
+<p>并排观察 · 18 秒回放 · <a href="../evolution/web/neural-data.csv">逐局位移与平均做功</a></p>
+<p>建议先看「从零学习」的第 10、20、30 轮，再看「中途推一下」的 −4 m/s 和 +4 m/s。最后切到「长出新骨杆」，看蓝色的新杆在刚出生时会不会动。页面使用预先计算的轨迹，实时训练从命令行启动。</p>
+<h2>两副身体分别从零练习</h2>
+<p>固定 V1 地球种子 11 和 43 各自第 40 代冠军的身体，丢开原有周期控制器。每副身体独立训练一个网络，均使用训练种子 61。两副身体的控制器结构相同，训练后权重各自保留。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>身体</th>
+<th align="right">随机初始化</th>
+<th align="right">10 轮</th>
+<th align="right">20 轮</th>
+<th align="right">50 轮</th>
+<th align="right">100 轮</th>
+<th align="right">V1 周期动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11 号，3 杆</td>
+<td align="right">≈0</td>
+<td align="right">0.60</td>
+<td align="right">4.55</td>
+<td align="right">6.11</td>
+<td align="right">6.56</td>
+<td align="right">3.02</td>
+</tr>
+<tr>
+<td>43 号，4 杆</td>
+<td align="right">≈0</td>
+<td align="right">0.01</td>
+<td align="right">3.78</td>
+<td align="right">5.41</td>
+<td align="right">6.43</td>
+<td align="right">6.54</td>
+</tr>
+</tbody></table></div>
+<p>单位为米。取测试种子 97113 生成的 24 组起步，按相同的初始倾角和时钟相位配对。倾角均匀取自 ±0.2 rad，初相位均匀取自 0 到 2π。每次从离地 12 mm 开始，略过前 1.5 秒，计算接下来 4 秒的水平质心位移。关闭探索，固定报告第 100 轮。展示固定用第 1 局。V1 表格里的旧成绩用的是其他初态，这里重新仿真了 V1，两个阶段的训练预算和控制频率不同。</p>
+<p>两副身体的第 100 轮均为 24 局全部前进，11 号范围 5.46 至 7.17 米，43 号范围 6.11 至 6.71 米。第 100 轮平均机械功分别是 223.0 J 和 380.1 J。只用一个训练种子，24 个起步反映同一策略对初态的敏感性，无法估计不同训练种子之间的波动。</p>
+<h2>推一下，感觉有用吗？</h2>
+<p>先保存未受扰动时逐局完整的控制序列。在计分第 1.5 秒给根杆水平平移速度加上指定增量，两组均保留关节位置伺服器。重放组照原序列给目标角，反馈组继续从新状态推理。以下数字为反馈组位移减去重放组位移的平均值，括号中是反馈组走得更远的局数。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>身体</th>
+<th align="right">−4 m/s</th>
+<th align="right">−2 m/s</th>
+<th align="right">不推</th>
+<th align="right">+2 m/s</th>
+<th align="right">+4 m/s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11 号</td>
+<td align="right">+1.37 (24)</td>
+<td align="right">+0.90 (20)</td>
+<td align="right">完全相同</td>
+<td align="right">+0.65 (18)</td>
+<td align="right">−0.01 (12)</td>
+</tr>
+<tr>
+<td>43 号</td>
+<td align="right">−0.25 (4)</td>
+<td align="right">−0.13 (7)</td>
+<td align="right">完全相同</td>
+<td align="right">+0.45 (18)</td>
+<td align="right">+0.74 (17)</td>
+</tr>
+</tbody></table></div>
+<p>首先测了 −2 m/s，随后加测其余档位。扰动前两边的动作一致，不推时逐局精确重合。反馈的作用随方向、幅度和个体而变。测试比较了网络在线调整和固定动作，无法由此拆分各类感受器或每条图消息的贡献。</p>
+<h2>多一根骨杆，能不能沿用父代经验？</h2>
+<p>从 11 号第 100 轮权重出发，做两代小规模拉马克式选择。每代各一个保留身体、增杆和其他身体突变候选，都直接继承入选亲本的权重并重置优化器。再为同一增杆身体加一个随机初始化的对照，不参加选择。各练习 10 轮，每轮 12 局，共 13,200 次决策。起步与抽样种子在同代内相同。外层用独立的 12 局验证集（种子 80119），按 V1 适应度取均值选亲本。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>增杆身体</th>
+<th align="right">随机出生</th>
+<th align="right">继承出生</th>
+<th align="right">随机组练习后</th>
+<th align="right">继承组练习后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一代</td>
+<td align="right">≈0</td>
+<td align="right">2.89</td>
+<td align="right">≈0</td>
+<td align="right">2.85</td>
+</tr>
+<tr>
+<td>第二代</td>
+<td align="right">0.02</td>
+<td align="right">1.29</td>
+<td align="right">≈0</td>
+<td align="right">1.26</td>
+</tr>
+</tbody></table></div>
+<p>以上仍为另 24 个测试起步的均值。第一代的验证适应度为保留身体 5.93、增杆 2.48、变杆长 4.04。第二代为保留身体 6.13、增杆 1.00、去末梢 −0.04。两代都保留了三杆身体，因此第二代增杆是一次新的突变。两次都能直接沿用父代控制器，但短时练习后位移均未提高。这里没有比较达尔文式与拉马克式长期演化，也未检验鲍德温效应。</p>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../evolution/web/neural.html">打开回放 ↗</a></nav></html>

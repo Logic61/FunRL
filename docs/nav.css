@@ -1,0 +1,3 @@
+.funrl-nav {display:flex;align-items:center;box-sizing:border-box;padding:0 4%;height:36px;background:#132c2b;position:relative;z-index:2}
+.funrl-nav a {font:600 13px/36px system-ui,sans-serif;letter-spacing:.02em;color:#e6faf0;text-decoration:none}
+.funrl-nav a:hover {color:#ffb379;text-decoration:underline}

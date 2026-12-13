@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoGraph · 步态观察室</title><link rel="stylesheet" href="../../nav.css"><link rel="icon" href="../../mark.png">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 3vw;max-width:1620px;background:#f4f7f6;color:#102c32;font:15px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font-size:clamp(24px,3vw,40px);letter-spacing:-.04em}a,small{color:#007969;font-weight:650}p{color:#50686b}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+article{border:1px solid #d7e1df;background:white;overflow:hidden;border-radius:16px}h2{font-size:18px;margin:16px}h2 small{margin-right:12px}canvas{display:block;width:100%;background:linear-gradient(#071320,#143a4b)}button,select{border:1px solid #ccd9d6;border-radius:9px;background:white;padding:9px 12px;color:inherit;font:inherit;cursor:pointer}button{background:#006e60;color:white;min-width:80px}article select{margin:14px;width:calc(100% - 28px)}output{display:block;padding:0 16px 16px;font-variant-numeric:tabular-nums}input{flex:1;accent-color:#007969;min-width:100px}time{font:14px monospace}footer{padding:14px;background:#e5eeec;border-radius:12px}nav label{white-space:nowrap} @media(max-width:850px){main{grid-template-columns:1fr}footer{position:sticky;bottom:0}article{max-width:560px;width:100%;margin:auto}}
+</style>
+<div class="funrl-nav"><a href="../../index.html#experiments">← FunRL　实验图鉴</a></div><header><div><small>EVOGRAPH　/　03　　SPRINT</small><h1>步态观察室</h1></div><a href="index.html">原版工作室 ↗</a></header>
+<p>同一片平地，三种筛选条件。地面短线随世界移动，金色圆点表示触地。每栏都能独立换个体。</p>
+<nav><label>种子 <select id="seed"></select></label>
+<select id="pick" aria-label="对比方式"><option value="variety">动作精选</option><option value="dx">最远位移</option><option value="flight">持续腾空最多</option><option value="switches">支撑轮换最多</option><option value="turns">净转动最多</option></select>
+<select id="style" aria-label="显示方式"><option value="jelly">软体</option><option value="xray">透视</option><option value="truss">骨架</option></select></nav>
+<main></main>
+<footer><button id="play">暂停</button><input aria-label="回放时间" id="seek" type="range" min="0" max="320" value="0"><time></time><select id="rate" aria-label="倍速"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></footer>
+<p>位移统计整个 6.4 秒。其余指标跳过第一秒：所有节点离地超过 0.15 单位并持续至少 80 毫秒才算腾空；每 100 毫秒比较近地节点集合，前后无重叠计一次轮换，不等同于迈步。净转动由身体各节点相对质心的运动估算。</p>
+<script src="gaits-data.js"></script><script src="creature.js"></script><script src="gaits.js"></script>
+</html>

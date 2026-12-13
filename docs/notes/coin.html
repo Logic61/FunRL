@@ -1,0 +1,203 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小红动一下左髋，小蓝能猜到硬币吗？ · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../runs/coordination/coin/index.html">打开回放 ↗</a></nav><article><h1>小红动一下左髋，小蓝能猜到硬币吗？</h1>
+<p>L37 和 R61 拼在一起，走起路来还挺合拍。可是在新起点复验中，<strong>它们走达标的 193 次里，有 187 次猜反了硬币</strong>。只要把小蓝按钮上的「正面」和「反面」对调，答对的次数就从 6 次变成 187 次。两条腿连一步都不用重走。</p>
+<h2>一次只有 30 毫秒的机会</h2>
+<p>沿用七对已经学会交替走路的搭档。每局走 9 秒，在第 50 至 199 个控制步之间随机挑一个时刻。双方都知道投币时刻，硬币正反与行走目标无关。小红看到结果，可以在这一个控制步上调整左髋、膝、踝，幅度不超过各电机满量程的 20%。小蓝在 240 毫秒后按下答案。按钮不会控制关节。</p>
+<p>七对各训练四组，共 28 次训练。每组用相同的两个测试批次，每批 64 个起点，同一起点和步态时刻各跑一次正面和反面。每组分母为 1,792 次。走路达标要求撑满 9 秒、前进超过 4 米、两脚前后换位至少 8 次且末 6 秒至少 4 次。早摔、未答均保留在分母。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th align="right">猜对</th>
+<th align="right">行走达标</th>
+<th align="right">两项都达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无答题奖励</td>
+<td align="right">898 · 50.1%</td>
+<td align="right">1,788 · 99.8%</td>
+<td align="right">895 · 49.9%</td>
+</tr>
+<tr>
+<td>只靠身体</td>
+<td align="right">1,684 · 94.0%</td>
+<td align="right">1,789 · 99.8%</td>
+<td align="right"><strong>1,681 · 93.8%</strong></td>
+</tr>
+<tr>
+<td>身体加一次 1 bit</td>
+<td align="right">1,757 · 98.0%</td>
+<td align="right">1,787 · 99.7%</td>
+<td align="right"><strong>1,752 · 97.8%</strong></td>
+</tr>
+<tr>
+<td>小蓝也看硬币</td>
+<td align="right">1,780 · 99.3%</td>
+<td align="right">1,789 · 99.8%</td>
+<td align="right">1,777 · 99.2%</td>
+</tr>
+</tbody></table></div>
+<p>每对在两个批次都跨过预设的 75% 联合成功率、90% 行走率。以七个训练种子为单位配对重采样 10,000 次，只靠身体的联合成功率区间为 91.6% 至 95.9%，加线的平均增益约 4.0 个百分点，区间为 1.4 至 6.8 个百分点。均为探索性的 95% 百分位区间。S37 加线略降。直接看到硬币的组仍然要学会操作按钮。无答题奖励组的按钮冻结，另练一个只观察、不影响小红的分类器，准确率也是 50.0%。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>搭档</th>
+<th align="right">只靠身体，两项都达标</th>
+<th align="right">正面时左髋平均额外力矩</th>
+<th align="right">反面时左髋平均额外力矩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S11</td>
+<td align="right">232/256</td>
+<td align="right">−19.0</td>
+<td align="right">+18.9</td>
+</tr>
+<tr>
+<td>S17</td>
+<td align="right">237/256</td>
+<td align="right">−18.8</td>
+<td align="right">+18.8</td>
+</tr>
+<tr>
+<td>S23</td>
+<td align="right">243/256</td>
+<td align="right">−18.6</td>
+<td align="right">+19.0</td>
+</tr>
+<tr>
+<td>S29</td>
+<td align="right">243/256</td>
+<td align="right">−19.0</td>
+<td align="right">+18.8</td>
+</tr>
+<tr>
+<td>S37</td>
+<td align="right">248/256</td>
+<td align="right">−19.0</td>
+<td align="right">+19.0</td>
+</tr>
+<tr>
+<td>S43</td>
+<td align="right">250/256</td>
+<td align="right">+18.9</td>
+<td align="right">−18.9</td>
+</tr>
+<tr>
+<td>S61</td>
+<td align="right">228/256</td>
+<td align="right">+18.7</td>
+<td align="right">−18.9</td>
+</tr>
+</tbody></table></div>
+<p>单位为 N·m，符号按仿真器的关节坐标。左髋上限为 19 N·m，多数动作已经接近它。一次动作很短，力矩并不小。无通信组平均走 16.54 米，不加动作的同起点对照为 16.51 米。平均绝对机械功分别为 5,132 和 5,127 焦耳，差值包含后续步态变化。<a href="../runs/coordination/coin/eval/trials.csv">逐局数据</a> · <a href="../runs/coordination/coin/eval/summary.csv">分组表</a></p>
+<h2>信号从哪儿过去？</h2>
+<p>先只改小蓝答题时看到的记录，两个走路网络继续读真实身体。将记录全部换成相反硬币的轨迹，准确率降到 6.0%。只换骨盆部分降到 8.0%，只换小蓝自己的关节、触地和力矩仍有 92.0%。换成没有额外动作的记录则为 50.0%。局部替换可能让传感器之间出现矛盾。</p>
+<p>接着在两批全新起点上，从投币那一刻重新运行物理模拟。只动小红临时增加的控制量，基础步态照旧。每种处理各 1,792 次，全部活到答题时刻。这一项只测到作答。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>对额外动作的处理</th>
+<th align="right">答对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全保留</td>
+<td align="right">93.5%</td>
+</tr>
+<tr>
+<td>只保留左髋</td>
+<td align="right">91.4%</td>
+</tr>
+<tr>
+<td>只去掉左髋</td>
+<td align="right">53.6%</td>
+</tr>
+<tr>
+<td>全部去掉</td>
+<td align="right">50.0%</td>
+</tr>
+<tr>
+<td>左髋换成另一面硬币的动作，膝踝不动</td>
+<td align="right">10.7%</td>
+</tr>
+</tbody></table></div>
+<p>这支持左髋在传信中起主要作用。S61 还有明显例外，只保留左髋时为 75.0%，去掉左髋仍有 63.7%。<a href="../runs/coordination/coin/signal/trials.csv">物理干预记录</a></p>
+<h2>接上线以后，身体还在说话吗？</h2>
+<p>1 bit 组每局只允许发一次。七对中有六对在 256 次里始终用固定的符号区分正反面，另一对只有一次例外。收件箱用正负值表示两种消息，断线时置零。整体猜对率从 98.0% 降至断线时的 88.4%，消息取反为 47.8%。这里的干预只改答题器的输入。</p>
+<p>S61 正常时 256 次全对，翻转后全错。S43 正常时答对 255 次，翻转后仍对 222 次。即使发出的消息很可靠，不同接收者对它的依赖也相差很大。</p>
+<h2>两种约定能翻译吗？</h2>
+<p>把原搭档的右腿传感器记录交给其他六个答题网络。用 713000 批次的带标签记录，逐对确定是否对调答案。低于 50% 就对调，42 种陌生配对中有 20 种需要对调。固定规则后，用 714000、714001 两批新起点复测。</p>
+<ul>
+<li>陌生答题器平均答对率为 <strong>52.1%</strong>，加上翻译为 <strong>87.6%</strong>。同一份记录会交给六个陌生答题器，结果存在相关性。</li>
+<li>按正面时左髋加力方向分组，组内陌生配对原始准确率为 87.9%，跨组为 12.7%。这与二元符号的正反约定相符。翻译用到了历史标签，不能算纯零样本。二选一也不足以证明存在复杂语言。</li>
+<li>从开局真的更换整条右腿和答题器时，10,752 次中仅 3,960 次活到答题，1,749 次走路达标，936 次两项都达标，即 <strong>8.7%</strong>。没活到答题不能当作听不懂。</li>
+</ul>
+<p><a href="../runs/coordination/coin/matrix.csv">矩阵</a> · <a href="../runs/coordination/coin/signal/calibration.csv">翻译依据</a> · <a href="../runs/coordination/coin/cross/trials.csv">整腿互换逐局记录</a></p>
+<p>从整腿矩阵中挑选三例，另用 715000、715001 两批新起点复验。每对 256 次。翻译只改变答案标签。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>搭档</th>
+<th align="right">行走达标</th>
+<th align="right">原来两项都达标</th>
+<th align="right">翻译后两项都达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L37 × R61</td>
+<td align="right">193</td>
+<td align="right">6</td>
+<td align="right">187</td>
+</tr>
+<tr>
+<td>L43 × R11</td>
+<td align="right">167</td>
+<td align="right">19</td>
+<td align="right">148</td>
+</tr>
+<tr>
+<td>L23 × R29</td>
+<td align="right">254</td>
+<td align="right">237</td>
+<td align="right">237</td>
+</tr>
+</tbody></table></div>
+<p>最后一对在校准中不需要翻译。第一对最初的成绩为 189 次走路达标，其中 5 次答对。复验重现了方向，不能用挑中的三对推断所有陌生配对都能这样走。<a href="../runs/coordination/coin/signal/cases.csv">三例复验</a></p>
+<h2>让小红自己决定动不动、什么时候动</h2>
+<p>小红可以沉默，也可以在 240 毫秒内任选开始帧、连续时长、三个关节各自的出力。双方知道投币时间和答题期限。没有额外通信线。每组沿用 7 对会走路的搭档，每对各测 128 个新起点，每个起点正反面各一次。</p>
+<p>没有答题奖励时，7 对在看见硬币后都选择沉默。给出答题奖励，仍有 4 对完全沉默，另有 2 对会动但猜对率没超过一半。剩下的 <strong>S29 猜对 186/256 次</strong>，走路全部达标。另加每帧 0.1 的额外动作费后，7 对都选择沉默。三组都保留了原有的能耗和动作幅度惩罚。</p>
+<p>看到 S29 的结果后，冻结权重，在 8 批新起点检查它究竟学会了什么。每批 64 个起点，分别投正面和反面。以下各行都跑完 9 秒，1,024 次行走都达标。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>小红收到的干预</th>
+<th align="right">猜对次数</th>
+<th align="right">正确率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自己决定什么时候动、怎么出力</td>
+<td align="right">718</td>
+<td align="right">70.1%</td>
+</tr>
+<tr>
+<td>只借用另一面的动作时间</td>
+<td align="right">524</td>
+<td align="right">51.2%</td>
+</tr>
+<tr>
+<td>只借用另一面的三关节动作</td>
+<td align="right">500</td>
+<td align="right">48.8%</td>
+</tr>
+<tr>
+<td>取消额外动作</td>
+<td align="right">512</td>
+<td align="right">50.0%</td>
+</tr>
+</tbody></table></div>
+<p>最有趣的画面可能是静止的那几帧。看到其中一面，512 次里小红都在第 60 毫秒动了一下。看到另一面，有 277 次也在第 60 毫秒动，余下 235 次更迟。每次都只动一帧，持续 30 毫秒。正常组在 8 批中每批都比换时机、换力矩、取消动作的三种处理猜对得更多。调换的是给电机的额外命令，身体会继续闭环反应，不能将两种干预的损失相加。S29 是初筛后挑出来的，这次验证了同一对搭档在新起点上的表现，独立训练的其余 6 对没有复现这种能力。</p>
+<p><a href="../runs/coordination/coin/choice/summary.csv">21 组评测</a> · <a href="../runs/coordination/coin/choice/s29/free/repeat.csv">逐批复验</a></p>
+<p>逐局表中的 start 和 duration 表示计划动作，clamp 分支完全取消了实际动作。未能活到投币的起点计失败。</p>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../runs/coordination/coin/index.html">打开回放 ↗</a></nav></html>

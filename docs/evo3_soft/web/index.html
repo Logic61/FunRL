@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Morph Lab · Soft robotics</title><link rel="stylesheet" href="../../nav.css"><link rel="icon" href="../../mark.png">
+<link rel="stylesheet" href="studio.css">
+<script defer src="data.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body><div class="funrl-nav"><a href="../../index.html#experiments">← FunRL　实验图鉴</a></div>
+<header><div class="wrap row">
+<svg viewBox="0 0 38 38" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 11 18 3 34 11 34 27 19 35 3 27Z M3 11 19 19 34 11 M19 19V35 M11 7 27 15V31 M26 7 11 15V31"/></svg>
+<h1>Morph Lab</h1><span class="sub">Cambrian locomotion</span>
+<span id="run" class="code"></span><span class="tag">EVO 03</span>
+</div></header>
+<main class="wrap">
+<nav class="row" id="tabs" aria-label="Terrain">
+<button data-name="gaps"><svg><path d="M1 9h7v10m8 0V9h7M7 6q5-5 10 0" /></svg>Gaps</button>
+<button data-name="hurdles"><svg><path d="M1 19h4V8h4v11h6V4h4v15h4"/></svg>Hurdles</button>
+<button data-name="hot_floor"><svg><path d="M1 19h22M5 15c5-5-4-5 1-11m5 11c5-5-4-5 1-11m5 11c5-5-4-5 1-11"/></svg>Hot floor</button>
+<span id="terrainNote"></span>
+</nav>
+<div class="layout">
+<section class="viewport panel">
+<div class="row bar"><div><div class="code" id="specimen"></div><h2 id="title">Champion replay</h2></div>
+<div id="modes" class="row"><button id="v0">V0 · Wave</button><button id="v1">V1 · Closed loop</button><button id="jump" style="display:none">Jump</button></div></div>
+<div class="stage">
+<canvas aria-label="Soft robot simulation replay" id="view"></canvas>
+<span class="code" id="status"></span><span id="tick" class="code"></span>
+<div id="legend"><span>Contracting</span><span>Expanding</span><span>Tissue</span><span>Bone</span></div>
+</div>
+<div class="row transport"><button id="play" aria-label="Pause"></button><button id="reset" aria-label="Restart"><svg><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<input type="range" aria-label="Timeline" min="0" step="1" id="seek" value="0"><output id="clock"></output>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option selected value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+<div class="telemetry">
+<div>Distance<strong id="dist"></strong></div><div>Velocity<strong id="vel"></strong></div>
+<div>Height / rest<strong id="height"></strong></div><div>Ground contacts<strong id="contact"></strong></div>
+<div id="clearance" title="Full body past the far edge, including the rear contact radius">
+<strong id="cleared"></strong><span id="com"></span></div>
+</div>
+</section>
+<aside class="panel">
+<div class="row"><h2>MAP-Elites</h2><span id="count" class="code"></span></div>
+<div class="map"><span class="vertical">Airborne / Bounce ↑</span><div id="heat"></div><span>Sparsity (Fill Ratio) →</span></div>
+<div class="row scale">Low DT fitness<i></i>High</div>
+<button id="hopper">Most airborne sparse gait</button>
+<div id="hint"><span>Fill <b id="fill"></b></span><span>Airborne <b id="air"></b></span><span>Bounce <b id="bounce"></b></span><span>Avg. contacts <b id="avg"></b></span></div>
+<div class="row niche"><strong id="size"></strong><span id="score"></span></div>
+<div class="compare">
+<div class="row"><h3>Champion scores</h3><span id="gain"></span></div>
+<div class="row">V0<i><b id="wave"></b></i><output id="base"></output></div>
+<div class="row">V1<i><b id="nca"></b></i><output id="trained"></output></div>
+</div>
+</aside>
+</div>
+<footer class="row"><span>★ Sparse champion · × Failed check · Pick a cell for V0. V1 returns to the champion.</span><span id="drift"></span></footer>
+</main></body></html>

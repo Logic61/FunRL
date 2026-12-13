@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神经与童年 · FunRL</title><link rel="stylesheet" href="../../nav.css"><link rel="icon" href="../../mark.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="neural.css">
+<style>
+#choices,.pickers{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickers{margin-top:14px}
+.pickers select{max-width:100%}
+#matrix{margin:24px 0;overflow:auto}
+#matrix button{display:block;text-align:left;width:100%;padding:10px}
+#matrix button span{display:block;font:14px var(--mono);margin-top:6px}
+#matrix table{text-align:left}
+#matrix th{position:sticky;left:0;background:var(--paper)}
+#matrix td{padding:4px}
+#matrix h2{margin-bottom:10px}
+#note{line-height:1.8}
+@media(max-width:600px){#choices button,.pickers select{font-size:13px}#matrix button{padding:6px}#matrix td,#matrix th{font-size:12px;padding:2px}.sim b{white-space:normal}}
+</style>
+<script defer src="field-data.js"></script><script defer src="scene.js"></script><script defer src="field.js"></script>
+</head>
+<body><div class="funrl-nav"><a href="../../index.html#experiments">← FunRL　实验图鉴</a></div>
+<main>
+<header>
+  <canvas width="70" height="60" id="mark" aria-hidden="true"></canvas>
+  <strong>FunRL</strong><span class="brand">神经与童年</span>
+  <a href="island.html">生态缸</a><a href="neural.html">个体学习</a>
+</header>
+<div class="intro"><h1 id="title">换个大脑，还会走吗？</h1></div>
+<div id="choices"><button>互换网络</button><button>取消时钟</button><button>切断消息</button><button>失去末梢</button><button>延长童年</button></div>
+<div class="pickers"><select id="subject" aria-label="选择身体"></select><select id="variant" aria-label="实验条件"></select></div>
+<p id="story"></p>
+<section class="duet">
+ <div id="panes"></div>
+ <div class="controls">
+   <button id="play">暂停</button>
+   <input id="time" type="range" step=".005" min="0" max="4" value="0" aria-label="回放时间"><output id="clock"></output>
+   <select id="speed" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+ </div>
+</section>
+<p id="caption"></p>
+<div id="matrix"></div>
+<p id="note"></p>
+<footer><a href="field-data.csv" download>下载全部测试位移</a></footer>
+</main>
+</body></html>
