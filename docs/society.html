@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>肌肉工会 · FunRL</title>
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="society.css">
+<script defer src="society-data.js"></script>
+<script defer src="society.js"></script>
+</head>
+<body>
+<header><a href="index.html#experiments">← FunRL　实验图鉴</a><a href="notes/society.html">完整记录与数据 ↗</a></header>
+<main>
+<nav aria-label="实验"><a href="#union">肌肉工会</a><a href="#vote">肌肉投票</a><a href="#wage">工资传信</a></nav>
+<div class="heading"><h1 id="question"></h1>
+<label>身体 <select id="body"><option value="32">32 块肌肉</option><option value="24">24 块肌肉</option><option value="12">12 个执行器</option></select></label></div>
+<p id="intro"></p>
+<section aria-label="同一起点的三路同步回放">
+<div id="lanes"></div>
+<div class="control"><button id="play">播放</button><input id="seek" aria-label="同步回放时间" type="range" min="0" max="20" value="20"><output id="time"></output><select id="speed" aria-label="播放速度"><option value=".125">⅛ 倍速</option><option value=".25" selected>¼ 倍速</option><option value="1">原速</option></select></div>
+<p class="caption">虚线是骨盆起点，橙线标出目标方向的 10 厘米处。每局 0.60 秒，沿目标方向移动超过 10 厘米且全程未摔才算达标。画面下的数字是终局结果。</p>
+</section>
+<section class="results">
+<h2 id="summary"></h2>
+<div id="numbers"></div>
+<p id="finding"></p>
+</section>
+<details open><summary>怎么选的这一局？</summary><p id="sample"></p><p id="keys"></p></details>
+<footer><a id="report" href="notes/society.html">读实验记录 ↗</a><a href="notes/society.html#data">下载逐组 CSV ↗</a></footer>
+</main>
+</body>
+</html>

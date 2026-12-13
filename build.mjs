@@ -60,6 +60,18 @@ for(const [name,src,stop,demo] of [
   ['wheels','evo2/REPORT.md','### 复现与核验','evo2/web/index.html']
 ]){
   let source=read(src)
+  if(name==='society'){
+    source=cut(source,'一个镜头可以连放三次。','这里的「走一步」')
+    source=source.replace('这里的「走一步」','<p><a href="../society.html#union">肌肉工会</a> · <a href="../society.html#vote">肌肉投票</a> · <a href="../society.html#wage">工资传信</a></p>\n\n这里的「走一步」')
+    source=source.replace('连续走 9 秒另测，见[批次说明](BATCHES.md)。','这里不考查连续走满 9 秒。')
+      .replace('## 第六期　谁先复工？','## 第六期　肌肉工会，谁先复工？')
+      .replace(/## (第四期|第五期|第六期|数据和复核)/g,(_,key)=>{
+        const id={'第四期':'vote','第五期':'wage','第六期':'union','数据和复核':'data'}[key]
+        const label={vote:'肌肉投票',wage:'工资传信',union:'肌肉工会'}[id]
+        const link=label?'<a href="../society.html#'+id+'">播放'+label+'实验 ↗</a>':''
+        return '<div id="'+id+'">'+link+'</div>\n\n## '+key
+      })
+  }
   if(stop)source=source.split(stop)[0]
   if(name==='wheels')source=cut(source,'## 快速开始','### 怎么读成绩')
   if(name==='coin')source=cut(source,'## 这次训练了什么','## 让小红自己决定')

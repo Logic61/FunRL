@@ -2,7 +2,11 @@
 
 [打开图鉴](https://logic61.github.io/FunRL/) · [步态观察室](https://logic61.github.io/FunRL/evo4_graph/web/gaits.html) · [猜硬币](https://logic61.github.io/FunRL/runs/coordination/coin/) · [演化岛](https://logic61.github.io/FunRL/evolution/web/island.html)
 
-网页收录 14 个交互页面和 7 篇实验记录。原始训练工作区单独保管。这个仓库提供静态回放、浏览器模拟器、部分测量数据和整理脚本。
+[肌肉工会](https://logic61.github.io/FunRL/society.html#union) · [肌肉投票](https://logic61.github.io/FunRL/society.html#vote) · [工资传信](https://logic61.github.io/FunRL/society.html#wage)
+
+网页收录 15 个交互页面和 7 篇实验记录。原始训练工作区单独保管。这个仓库提供静态回放、浏览器模拟器、部分测量数据和整理脚本。
+
+肌肉实验使用原工作区的模型重放 9 组同起点对照，共 27 条轨迹。每个画面为 MuJoCo 几何体的侧面投影。可在原工作区中用其 Python 环境执行 `python pages/export_society.py` 重新导出，脚本检查模型摘要与逐局位移，不训练模型。
 
 | 主题 | 观察方法 |
 | --- | --- |

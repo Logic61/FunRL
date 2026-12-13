@@ -5,11 +5,13 @@ process.chdir(import.meta.dirname)
 const base=process.argv[2]||'http://127.0.0.1:8846/'
 const capture=process.argv.includes('--capture')
 const options={headless:true,executablePath:process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader','--disable-dev-shm-usage']}
+if(process.env.DIRECT)options.args.push('--no-proxy-server')
 if(process.env.BROWSER_PROXY)options.proxy={server:process.env.BROWSER_PROXY}
 const browser=await chromium.launch(options)
 fs.mkdirSync('.test',{recursive:true})
 fs.mkdirSync('docs/images',{recursive:true})
 const demos={
+  society:'society.html#union',
   legs:'web/index.html',switch:'runs/coordination/index.html',coin:'runs/coordination/coin/index.html',
   seeds:'web/seeds.html',lab:'web/lab.html',withdraw:'web/withdrawal.html',wheels:'evo2/web/index.html',
   soft:'evo3_soft/web/index.html',graph:'evo4_graph/web/index.html',gaits:'evo4_graph/web/gaits.html',
@@ -32,7 +34,27 @@ try {
     const extra=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
     console.log(width,name,extra,JSON.stringify(boxes.slice(0,2)))
     if(extra>2)errors.push(name+' overflow '+extra)
-    if(capture&&['legs','switch','coin','wheels','soft','graph','island','earth','neural'].includes(name)){
+    if(name==='society'){
+     for(const [topic,index] of [['union',1],['vote',1],['wage',2]]){
+      await page.locator('nav a[href="#'+topic+'"]').click()
+      await page.waitForSelector('nav a[href="#'+topic+'"][aria-current]')
+      for(const count of ['12','24','32']){
+       await page.selectOption('#body',count)
+       assert.equal(await page.locator('canvas').count(),3)
+       assert.equal(await page.locator('#report').getAttribute('href'),'notes/society.html#'+topic)
+       assert.equal(await page.locator('#numbers strong').first().textContent(),
+         {union:{12:'67',24:'347',32:'457'},vote:{12:'594',24:'505',32:'662'},wage:{12:'238',24:'675',32:'976'}}[topic][count])
+       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+      }
+      await page.locator('#seek').fill('16')
+      if(capture)await page.locator('canvas').nth(index).screenshot({path:'docs/images/'+topic+'.jpg',quality:92})
+      await page.locator('#seek').fill('0')
+      await page.locator('#play').click()
+      await page.waitForFunction(()=>Number(document.querySelector('#seek').value)>0)
+      await page.locator('#seek').fill('20')
+      if(topic==='union')await page.screenshot({path:'.test/union'+width+'.png',fullPage:true})
+     }
+    }else if(capture&&['legs','switch','coin','wheels','soft','graph','island','earth','neural'].includes(name)){
      if(name==='earth')await page.locator('#mark').screenshot({path:'docs/mark.png'})
      await page.locator('canvas').nth(boxes[0].i).screenshot({path:'docs/images/'+name+'.jpg',quality:87,timeout:8000})
     }else if(name==='home'){
