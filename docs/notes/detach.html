@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自拆特工 · Detachable-Body RL · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../detach/web/index.html">打开回放 ↗</a></nav><article><h1>自拆特工 · Detachable-Body RL</h1>
+<p>打破「身体是固定完整的」默认假设：给多段机器人的每个磁吸关节开放一个「一键脱落」动作（MuJoCo 真实 <code>equality/weld</code> 约束断开，零假推力，100% 动量守恒，经 <code>DT/4</code> 物理复验）。</p>
+<p>三关均为<strong>完整身体物理绝对无法通关</strong>的设计，且网页内支持一键切换 <code>⚡ 允许自拆 (RL)</code> 与 <code>🔒 禁止自拆 (对照)</code>：</p>
+<ol>
+<li><strong>二级火箭跳墙 (<code>rocket_jump</code>)</strong>：悬崖高 2.25m，完整身体最高只能跳 ~1.85m；RL 学会凌空蹬掉重型底盘与中段躯干，靠二级反冲把小脑袋送上崖顶。</li>
+<li><strong>甩飞手臂砸开关 (<code>limb_throw</code>)</strong>：铜锣在深渊对面 3.55m，手臂仅长 1.1m；RL 学会抡圆胳膊在最佳仰角断开肘部磁吸，将拳套前臂像链球一样砸向铜锣。</li>
+<li><strong>卸屁股压双机关 (<code>dual_plates</code>)</strong>：A、B 双压力板相距 2.1m 须同时压住；RL 学会把重型后背卸在 A 机关上，轻装单躯干蹦去踩住 B 机关。</li>
+</ol>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../detach/web/index.html">打开回放 ↗</a></nav></html>

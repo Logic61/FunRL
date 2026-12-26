@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自拆特工 · Detachable-Body RL</title><link rel="stylesheet" href="../../nav.css"><link rel="icon" href="../../mark.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><circle cx='32' cy='24' r='12' fill='%2338bdf8'/><rect x='18' y='40' width='28' height='14' rx='5' fill='%23f97316'/></svg>">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body><div class="funrl-nav"><a href="../../index.html#experiments">← FunRL　实验图鉴</a></div>
+  <div id="canvas-wrap"></div>
+
+  <header class="hud-top">
+    <div class="brand">
+      <span class="badge">DT/4 物理验证</span>
+      <h1>自拆特工 <span>Detachable-Body RL</span></h1>
+    </div>
+    <nav class="tabs" id="challenge-tabs" aria-label="关卡选择"></nav>
+  </header>
+
+  <aside class="hud-card" id="info-card">
+    <div class="mode-toggle" id="mode-toggle">
+      <button class="mode-btn active" data-mode="detach">⚡ 允许自拆 (RL)</button>
+      <button class="mode-btn" data-mode="intact">🔒 禁止自拆 (对照)</button>
+    </div>
+    <p class="desc" id="challenge-desc"></p>
+    <div class="stats" id="stats-row"></div>
+    <div class="verdict" id="verdict-pill"></div>
+  </aside>
+
+  <div class="toast" id="event-toast"></div>
+
+  <footer class="hud-bottom">
+    <button class="ctrl-btn" id="btn-play" title="播放/暂停">⏸</button>
+    <button class="ctrl-btn" id="btn-replay" title="重播">↺</button>
+    <input type="range" id="scrubber" min="0" max="100" value="0" step="1" />
+    <span class="time-label" id="time-label">0.00 / 0.00s</span>
+    <div class="speed-group" id="speed-group">
+      <button class="spd-btn" data-spd="0.25">0.25×</button>
+      <button class="spd-btn" data-spd="0.5">0.5×</button>
+      <button class="spd-btn active" data-spd="1">1×</button>
+    </div>
+  </footer>
+
+  <script src="../../web/build/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
