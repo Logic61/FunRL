@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>家电相扑擂台 · Appliance Sumo · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../sumo/web/index.html">打开回放 ↗</a></nav><article><h1>家电相扑擂台 · Appliance Sumo</h1>
-<p>把零假腿的日常家电丢上一座悬浮在水池上方的圆形土俵，为每台选手分配独立碰撞掩码，通过交替对抗演化（Coevolution CEM）让它们只用自带的门轴、抽屉和折页互相扇巴掌、顶牛、把对手掀进水池。</p>
-<p>每场均打满<strong>真实死斗结局</strong>（直到只剩最后 1 台擂主，并在最后一次落水后再保留 2.5 秒看完整水花与金冠加冕）。直接双击 web/index.html 即可离线观看 3D 回放（复用 <code>FunRL/web/build/three.min.js</code>，5 场完整 <code>DT/4 = 1.25 ms</code> 死斗轨迹合计仅 <strong>594 KB</strong>）。</p>
-<h2>五场死斗全结局战报（<code>DT/4 = 1.25 ms</code> 实测）</h2>
+<p>把零假腿的日常家电丢上一座悬浮在水池上方的圆形土俵，为每台选手分配独立碰撞掩码。每台选手采用「<strong>进攻 CPG + 临崖急刹撤退门控</strong>」双模式控制器（实时观测距崖距离与冲向悬崖的径向速度）：先通过悬崖防坠特训营学会保命回圆心，再进入交替对抗演化（Coevolution CEM），<strong>仅认可落水前 2 秒内经对手真实物理撞击造成的推落水（<code>PUSH</code> KO）</strong>，彻底杜绝自己跑进水里。</p>
+<p>直接双击 web/index.html 即可离线观看 3D 回放（复用 <code>FunRL/web/build/three.min.js</code>，5 场完整 <code>DT/4 = 1.25 ms</code> 零自杀对抗合计约 <strong>653 KB</strong>）。</p>
+<h2>五场对抗赛战报（<code>DT/4 = 1.25 ms</code> · 全员零自杀审计）</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -17,47 +17,47 @@
 <tbody><tr>
 <td>1</td>
 <td>🧊 <strong>冰箱德比</strong>（薄荷 vs 奶油）</td>
-<td align="right">17.3 s</td>
-<td align="right">109 帧</td>
-<td>14.83s（薄荷落水）</td>
+<td align="right">18.0 s</td>
+<td align="right">114 帧</td>
+<td>15.50s（薄荷被推落水）</td>
 <td><strong>奶油冰箱</strong></td>
-<td>两台 22 kg 兜裆布双开门冰箱贴脸猛拍 27 记火花，奶油冰箱硬把薄荷冰箱推下水</td>
+<td>两台 22 kg 双开门冰箱死守土俵互扇 114 帧，奶油冰箱在 15.5s 硬把薄荷冰箱推下悬崖</td>
 </tr>
 <tr>
 <td>2</td>
 <td>🧊 <strong>越狱冰箱</strong> vs 🏖️ <strong>沙滩躺椅</strong></td>
-<td align="right">11.3 s</td>
-<td align="right">59 帧</td>
-<td>8.78s（沙滩椅落水）</td>
+<td align="right">14.6 s</td>
+<td align="right">151 帧</td>
+<td>12.05s（沙滩椅被推落水）</td>
 <td><strong>越狱冰箱</strong></td>
-<td>坦克与敏捷猎豹互掀，冰箱稳住下盘在 8.78s 把沙滩椅送进水池</td>
+<td>151 帧贴身肉搏、多次临崖急刹救回，最终冰箱靠重装优势在 12.05s 将躺椅撞下水</td>
 </tr>
 <tr>
 <td>3</td>
 <td>🗄️ <strong>三层五斗柜</strong> vs 💡 <strong>跳跳台灯</strong></td>
-<td align="right">24.0 s</td>
-<td align="right">142 帧</td>
-<td>23.03s（台灯落水）</td>
+<td align="right">14.5 s</td>
+<td align="right">189 帧</td>
+<td>12.03s（台灯被推落水）</td>
 <td><strong>三层五斗柜</strong></td>
-<td>史诗拉锯战！两台硬缠斗 142 帧，最后时刻木柜靠三层抽屉把台灯顶下悬崖</td>
+<td>189 帧高频硬刚！三层抽屉疯狂伸缩重锤，在 12.03s 把跳跳台灯撞进水池</td>
 </tr>
 <tr>
 <td>4</td>
 <td>🪜 <strong>折叠人字梯</strong> vs 🏖️ <strong>珊瑚沙滩椅</strong></td>
-<td align="right">11.1 s</td>
-<td align="right">71 帧</td>
-<td>7.20s（椅）、8.55s（梯）</td>
-<td><strong>折叠人字梯</strong></td>
-<td>人字梯先把沙滩椅掀落水，随后自己收不住脚也一头栽进水池，凭多活 1.35 秒险胜</td>
+<td align="right">18.1 s</td>
+<td align="right">95 帧</td>
+<td>15.63s（人字梯被推落水）</td>
+<td><strong>珊瑚沙滩椅</strong></td>
+<td>宜家折叠家具贴身缠斗 95 帧，珊瑚沙滩椅稳住下盘在 15.63s 掀翻人字梯</td>
 </tr>
 <tr>
 <td>5</td>
 <td>👑 <strong>四机相扑大逃杀</strong></td>
-<td align="right">21.7 s</td>
-<td align="right">65 帧</td>
-<td>7.53s（灯）· 16.20s（冰箱）· 19.15s（梯）</td>
-<td><strong>沙滩躺椅</strong></td>
-<td>完整三杀吃鸡！台灯、22 kg 冰箱、人字梯接连落水，沙滩躺椅笑到最后独活加冕</td>
+<td align="right">28.0 s</td>
+<td align="right">369 帧</td>
+<td>12.48s（人字梯被推落水）</td>
+<td><strong>跳跳台灯</strong></td>
+<td>369 帧史诗混战！12.48s 合力把人字梯挤落水后，剩余三强靠临崖急刹死守到终场，台灯占圆心险胜</td>
 </tr>
 </tbody></table></div>
 </article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../sumo/web/index.html">打开回放 ↗</a></nav></html>
