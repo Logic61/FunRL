@@ -35,7 +35,7 @@ function publish(path){
   }
   save(path,s)
 }
-for(const folder of ['web','web/build','appliances/web','evolution/web','evolution/web/vendor','evo2/web','evo3_soft/web','evo4_graph/web']){
+for(const folder of ['web','web/build','appliances/web','sumo/web','evolution/web','evolution/web/vendor','evo2/web','evo3_soft/web','evo4_graph/web']){
   for(const name of readdirSync(resolve(root,folder))){
     if(!/^(LICENSE|[\w.-]+\.(html|css|js|csv)|[\w-]+LICENSE\.txt)$/.test(name))continue
     publish(folder+'/'+name)
@@ -58,7 +58,8 @@ for(const [name,src,stop,demo] of [
   ['neural','evolution/V2.md','## 实现细节','evolution/web/neural.html'],
   ['island','evolution/ISLAND.md','## 复现','evolution/web/island.html'],
   ['wheels','evo2/REPORT.md','### 复现与核验','evo2/web/index.html'],
-  ['appliances','appliances/README.md','## 轻量复训','appliances/web/index.html']
+  ['appliances','appliances/README.md','## 轻量复训','appliances/web/index.html'],
+  ['sumo','sumo/README.md','## 轻量复训','sumo/web/index.html']
 ]){
   let source=read(src)
   if(name==='society'){
