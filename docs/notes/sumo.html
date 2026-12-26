@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>家电相扑擂台 · Appliance Sumo · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../sumo/web/index.html">打开回放 ↗</a></nav><article><h1>家电相扑擂台 · Appliance Sumo</h1>
-<p>把零假腿的日常家电丢上一座悬浮在水池上方的圆形土俵，为每台选手分配独立碰撞掩码。每台选手采用「<strong>进攻 CPG + 临崖急刹撤退门控</strong>」双模式控制器（实时观测距崖距离与冲向悬崖的径向速度）：先通过悬崖防坠特训营学会保命回圆心，再进入交替对抗演化（Coevolution CEM），<strong>仅认可落水前 2 秒内经对手真实物理撞击造成的推落水（<code>PUSH</code> KO）</strong>，彻底杜绝自己跑进水里。</p>
-<p>直接双击 web/index.html 即可离线观看 3D 回放（复用 <code>FunRL/web/build/three.min.js</code>，5 场完整 <code>DT/4 = 1.25 ms</code> 零自杀对抗合计约 <strong>653 KB</strong>）。</p>
-<h2>五场对抗赛战报（<code>DT/4 = 1.25 ms</code> · 全员零自杀审计）</h2>
+<p>把零假腿的日常家电丢上一座悬浮在水池上方的圆形土俵，为每台选手分配独立碰撞掩码。每台选手采用「<strong>进攻 CPG + 临崖急刹撤退门控</strong>」双模式控制器（实时观测距崖距离与冲向悬崖的径向速度，并对偏置/转向限幅防 <code>tanh</code> 饱和与木头人罚分）：先通过悬崖防坠特训营学会保命回圆心，再进入交替对抗演化（Coevolution CEM），<strong>仅认可落水前 2 秒内经对手真实物理撞击造成的推落水（<code>PUSH</code> KO）</strong>，全员活跃零自杀。</p>
+<p>直接双击 web/index.html 即可离线观看 3D 回放（复用 <code>FunRL/web/build/three.min.js</code>，5 场完整 <code>DT/4 = 1.25 ms</code> 对抗合计约 <strong>520 KB</strong>）。</p>
+<h2>五场对抗赛战报（<code>DT/4 = 1.25 ms</code> · 零自杀 / 零挂机审计）</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -44,20 +44,20 @@
 <tr>
 <td>4</td>
 <td>🪜 <strong>折叠人字梯</strong> vs 🏖️ <strong>珊瑚沙滩椅</strong></td>
-<td align="right">18.1 s</td>
-<td align="right">95 帧</td>
-<td>15.63s（人字梯被推落水）</td>
-<td><strong>珊瑚沙滩椅</strong></td>
-<td>宜家折叠家具贴身缠斗 95 帧，珊瑚沙滩椅稳住下盘在 15.63s 掀翻人字梯</td>
+<td align="right">10.1 s</td>
+<td align="right">54 帧</td>
+<td>7.60s（沙滩椅被推落水）</td>
+<td><strong>折叠人字梯</strong></td>
+<td>解除饱和苏醒后的人字梯大跨步开合进攻，7.60s 正面把珊瑚沙滩椅掀进水池！</td>
 </tr>
 <tr>
 <td>5</td>
 <td>👑 <strong>四机相扑大逃杀</strong></td>
-<td align="right">28.0 s</td>
-<td align="right">369 帧</td>
-<td>12.48s（人字梯被推落水）</td>
-<td><strong>跳跳台灯</strong></td>
-<td>369 帧史诗混战！12.48s 合力把人字梯挤落水后，剩余三强靠临崖急刹死守到终场，台灯占圆心险胜</td>
+<td align="right">18.0 s</td>
+<td align="right">113 帧</td>
+<td>12.03s（台灯）· 15.10s（人字梯）</td>
+<td><strong>越狱冰箱</strong></td>
+<td>四台全员活跃混战 113 帧，连送台灯与人字梯落水，越狱冰箱占圆心加冕擂主</td>
 </tr>
 </tbody></table></div>
 </article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../sumo/web/index.html">打开回放 ↗</a></nav></html>
