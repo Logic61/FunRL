@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>家电家具大逃亡 · Appliance Olympics S2 · FunRL</title><link rel="icon" href="../mark.png"><link rel="stylesheet" href="../notes.css"><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../appliances/web/index.html">打开回放 ↗</a></nav><article><h1>家电家具大逃亡 · Appliance Olympics S2</h1>
+<p>零假腿，全员只驱动<strong>原本自带的门轴、屏幕转轴、抽屉滑轨或折页</strong>，用 MuJoCo + 精英 CEM 让它们自己在平地赛道与红白跨栏赛道上悟出跑法。</p>
+<p>直接双击 web/index.html 即可离线打开 3D 赛道回放（复用 <code>FunRL/web/build/three.min.js</code>，断网可用；12 段完整 10 秒 3D 轨迹 + 全部代码和权重合计约 <strong>470 KB</strong>）。</p>
+<h2>平地全明星赛（10 秒 · <code>DT/4 = 1.25 ms</code> 实测）</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th align="right">排名</th>
+<th>选手</th>
+<th>自带活动机关</th>
+<th align="right">10s 位移 (DT/4)</th>
+<th align="right">腾空占比</th>
+<th>悟出的抽象跑法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>🏖️ <strong>折叠沙滩椅</strong> (<code>lounger_sprint</code>)</td>
+<td>靠背、脚托、后折腿 (3)</td>
+<td align="right"><strong>25.11 m</strong></td>
+<td align="right">73.2%</td>
+<td>拱背蓄力 + 脚托蹬地，直接化身蓝白条纹猎豹高速飞驰（漂移 7.7%）</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>💡 <strong>跳跳台灯</strong> (<code>lamp_sprint</code>)</td>
+<td>底座臂、肘关节、灯头 (3)</td>
+<td align="right"><strong>19.06 m</strong></td>
+<td align="right">80.2%</td>
+<td>经典皮克斯弹簧臂蓄力大跳，80% 时间都在空中（漂移 16.9%）</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>🧊 <strong>越狱冰箱</strong> (<code>fridge_chaos</code>)</td>
+<td>左门、右门、下冷冻门 (3)</td>
+<td align="right"><strong>9.92 m</strong></td>
+<td align="right">39.8%</td>
+<td>主动扑倒，甩开对开门当蛙泳划桨 + 冷冻门蹬地，匀速飙车（漂移 4.3%）</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>🪜 <strong>折叠人字梯</strong> (<code>ladder_sprint</code>)</td>
+<td>顶部开合折页 (1)</td>
+<td align="right"><strong>7.67 m</strong></td>
+<td align="right">68.0%</td>
+<td>没膝盖也能靠单折页劈叉弹射、空中翻跨一路冲刺</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>🗄️ <strong>三层五斗柜</strong> (<code>cabinet_sprint</code>)</td>
+<td>顶/中/底三层滑动抽屉 (3)</td>
+<td align="right"><strong>3.02 m</strong></td>
+<td align="right">0.2%</td>
+<td>全身零旋转关节！靠疯狂抽拉塞满衣服和小黄鸭的抽屉甩重心前挪（漂移 <strong>0.0%</strong>）</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>🗑️ <strong>翻盖垃圾桶</strong> (<code>trash_sprint</code>)</td>
+<td>顶翻盖、脚踏板 (2)</td>
+<td align="right"><strong>2.82 m</strong></td>
+<td align="right">54.5%</td>
+<td>站得笔直（直立度 0.99），靠狂拍钢盖 + 蹬脚踏板一路蹦跳（漂移 2.2%）</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>🐧 <strong>直立冰箱</strong> (<code>fridge_upright</code>)</td>
+<td>左门、右门、下冷冻门 (3)</td>
+<td align="right"><strong>2.54 m</strong></td>
+<td align="right">39.5%</td>
+<td>死守体面全程直立（1.00），疯狂开关门露出西瓜牛奶一路碎步蹦跶（漂移 7.6%）</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>💻 <strong>单铰链笔记本</strong> (<code>laptop_sprint</code>)</td>
+<td>屏幕转轴 5°–175° (1)</td>
+<td align="right"><strong>2.00 m</strong></td>
+<td align="right">49.8%</td>
+<td>从桌面开机 105° 瞬间翻身成倒 V 帐篷，单转轴开合蹦出 7 个机身长度</td>
+</tr>
+</tbody></table></div>
+<h2>跨栏障碍决赛（3 道实心红白栏架：2.2m/20cm · 4.6m/28cm · 7.2m/36cm）</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th align="right">排名</th>
+<th>选手</th>
+<th align="right">越栏数</th>
+<th align="right">10s 位移 (DT/4)</th>
+<th align="right">腾空占比</th>
+<th>亮点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>🏖️ <strong>沙滩椅跨栏</strong> (<code>lounger_hurdle</code>)</td>
+<td align="right"><strong>3 / 3</strong></td>
+<td align="right"><strong>11.03 m</strong></td>
+<td align="right">66.0%</td>
+<td>保持直立度 0.91，连跃三道栏架（<code>DT/4</code> 漂移仅 3.2%）</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>🪜 <strong>人字梯跨栏</strong> (<code>ladder_hurdle</code>)</td>
+<td align="right"><strong>3 / 3</strong></td>
+<td align="right"><strong>7.67 m</strong></td>
+<td align="right">60.0%</td>
+<td>靠单折页硬生生翻越全部三道实心障碍</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>💡 <strong>台灯跨栏</strong> (<code>lamp_hurdle</code>)</td>
+<td align="right"><strong>2 / 3</strong></td>
+<td align="right"><strong>7.19 m</strong></td>
+<td align="right">75.5%</td>
+<td>连续弹跳越过前两道栏，最后停在第 3 道 36 cm 大栏前 1 厘米</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>🧊 <strong>冰箱跨栏</strong> (<code>fridge_hurdle</code>)</td>
+<td align="right"><strong>1 / 3</strong></td>
+<td align="right"><strong>4.40 m</strong></td>
+<td align="right">25.8%</td>
+<td>22 kg 双开门冰箱真的翻过了 20 cm 1 号栏架（<code>DT/4</code> 漂移仅 0.7%）</td>
+</tr>
+</tbody></table></div>
+</article><nav><a href="../index.html#experiments">← FunRL　实验图鉴</a><a href="../appliances/web/index.html">打开回放 ↗</a></nav></html>

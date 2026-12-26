@@ -11,6 +11,7 @@ const browser=await chromium.launch(options)
 fs.mkdirSync('.test',{recursive:true})
 fs.mkdirSync('docs/images',{recursive:true})
 const demos={
+  appliances:'appliances/web/index.html',
   society:'society.html#union',
   legs:'web/index.html',switch:'runs/coordination/index.html',coin:'runs/coordination/coin/index.html',
   seeds:'web/seeds.html',lab:'web/lab.html',withdraw:'web/withdrawal.html',wheels:'evo2/web/index.html',
