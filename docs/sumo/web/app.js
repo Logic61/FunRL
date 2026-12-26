@@ -40,8 +40,7 @@
   let playing = true;
   let speed = 1.0;
   let simTime = 0;
-  const duration = DATA.duration || 12.0;
-  scrub.max = String(duration);
+  let duration = 12.0;
 
   let firedSparks = new Set();
   let splashed = new Set();
@@ -67,6 +66,8 @@
     scrub.value = '0';
     resetFxState();
     const m = DATA.matches[key];
+    duration = m.duration || ((m.frames.length - 1) * (m.dt || DATA.dt || 0.025));
+    scrub.max = duration.toFixed(2);
     stage.loadMatch(m);
     stage.setCameraPreset(camPreset, m.ring_r);
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.match === key));
@@ -151,8 +152,8 @@
       const wf = match.fighters[match.winner];
       const kos = koTimes.filter(x => x !== null).length;
       tickerText.textContent = kos > 0
-        ? `👑 决出胜负！${wf.name} 顶住乱战，成功将对手送进水池成为擂主！`
-        : `👑 12 秒激战结束！${wf.name} 占据圆心优势判定获胜！`;
+        ? `👑 终局决出！${wf.name} 顶住乱战，成功将对手全部送进水池加冕擂主！`
+        : `👑 ${duration.toFixed(0)} 秒激战结束！${wf.name} 占据圆心优势判定获胜！`;
     } else {
       const edgeIdx = match.fighters.findIndex((_, i) => aliveNow[i] && Math.hypot(poses[i][0], poses[i][1]) / ringR > 0.75);
       if (edgeIdx >= 0) {
@@ -206,7 +207,7 @@
       if (simTime > duration) { simTime = 0; resetFxState(); }
       scrub.value = simTime.toFixed(3);
     }
-    timeLabel.textContent = `${simTime.toFixed(2)}s / ${duration.toFixed(0)}s`;
+    timeLabel.textContent = `${simTime.toFixed(2)}s / ${duration.toFixed(1)}s`;
 
     const match = DATA.matches[matchKey];
     const poses = sampleMatch(match, simTime);
